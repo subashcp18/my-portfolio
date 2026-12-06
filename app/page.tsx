@@ -1,5 +1,5 @@
 import Manifesto from "@/components/Manifesto";
-import Projects from "@/components/Projects";
+import SelectedWorkSection from "@/components/SelectedWorkSection";
 import Testimonials from "@/components/Testimonials";
 import Thoughts from "@/components/Thoughts";
 import ContactAndFooter from "@/components/ContactAndFooter";
@@ -16,7 +16,7 @@ export default function Home() {
       <HomeIntro />
       <Manifesto />
       <Experience />
-      {/* <Projects /> */}
+      <SelectedWorkSection />
       <Testimonials />
       <TechMarquee />
       <Thoughts />

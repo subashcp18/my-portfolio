@@ -1,0 +1,66 @@
+exports.id=718,exports.ids=[718],exports.modules={2985:(a,b,c)=>{"use strict";c.d(b,{default:()=>d});let d=(0,c(77943).registerClientReference)(function(){throw Error("Attempted to call the default export of \"/Users/subashu/Documents/portfolio-next/components/Navbar.tsx\" from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"/Users/subashu/Documents/portfolio-next/components/Navbar.tsx","default")},9956:(a,b,c)=>{Promise.resolve().then(c.t.bind(c,81921,23)),Promise.resolve().then(c.t.bind(c,60440,23)),Promise.resolve().then(c.t.bind(c,84342,23)),Promise.resolve().then(c.t.bind(c,82265,23)),Promise.resolve().then(c.t.bind(c,35421,23)),Promise.resolve().then(c.t.bind(c,61335,23)),Promise.resolve().then(c.t.bind(c,70664,23)),Promise.resolve().then(c.bind(c,74661))},12725:(a,b,c)=>{"use strict";function d(a){let b=[],c=new Date,d=new Date(c);d.setDate(c.getDate()-363);let e=0;for(let a=0;a<364;a++){let c=new Date(d);c.setDate(d.getDate()+a);let f=1e4*Math.sin(1234.567*a+43)%1,g=0,h="NONE";f>.45&&f<=.75?(g=1+Math.floor(Math.abs(3*f%3)),h="FIRST_QUARTILE"):f>.75&&f<=.9?(g=4+Math.floor(Math.abs(3*f%3)),h="SECOND_QUARTILE"):f>.9&&f<=.97?(g=7+Math.floor(Math.abs(3*f%3)),h="THIRD_QUARTILE"):f>.97&&(g=10+Math.floor(Math.abs(4*f%4)),h="FOURTH_QUARTILE"),e+=g,b.push({date:c.toISOString().split("T")[0],contributionCount:g,level:h})}return{totalContributions:Math.max(864,e),days:b,repos:[{id:"repo-1",name:"mybus",description:"Real-time municipal bus transit tracker with live GPS geofencing, crowd telemetry, and offline navigation maps.",url:`https://github.com/${a}/mybus`,homepageUrl:"https://mybus.app",stargazerCount:14,forkCount:3,primaryLanguage:{name:"Dart",color:"#00B4AB"},topics:["flutter","firebase","maps-api","state-management"],updatedAt:new Date().toISOString()},{id:"repo-2",name:"iot-energy-monitor",description:"Embedded firmware and cloud telemetry dashboard for real-time electrical load analysis and safety cut-offs.",url:`https://github.com/${a}/iot-energy-monitor`,stargazerCount:9,forkCount:2,primaryLanguage:{name:"C++",color:"#f34b7d"},topics:["esp32","mqtt","iot","websockets"],updatedAt:new Date().toISOString()},{id:"repo-3",name:"my-portfolio",description:"Motion-driven developer portfolio clone built with Next.js App Router, Tailwind CSS, Three.js, and Framer Motion.",url:`https://github.com/${a}/my-portfolio`,homepageUrl:"https://majd-portfolio.framer.website",stargazerCount:28,forkCount:6,primaryLanguage:{name:"TypeScript",color:"#3178c6"},topics:["nextjs","threejs","tailwind","framer-motion"],updatedAt:new Date().toISOString()},{id:"repo-4",name:"flutter-calculator",description:"Neumorphic mathematical computation suite with responsive haptic touch gestures and theme engines.",url:`https://github.com/${a}/flutter-calculator`,stargazerCount:7,forkCount:1,primaryLanguage:{name:"Dart",color:"#00B4AB"},topics:["flutter","bloc","custom-painter","mobile"],updatedAt:new Date().toISOString()},{id:"repo-5",name:"webstormers-portal",description:"Client portal and mobile e-commerce application with seamless biometrics and push synchronization.",url:`https://github.com/${a}`,stargazerCount:5,forkCount:0,primaryLanguage:{name:"Dart",color:"#00B4AB"},topics:["flutter","rest-api","payment-sdk"],updatedAt:new Date().toISOString()},{id:"repo-6",name:"flutter-ui-kit",description:"Reusable component collection and design tokens engineered for production mobile applications.",url:`https://github.com/${a}`,stargazerCount:12,forkCount:4,primaryLanguage:{name:"Dart",color:"#00B4AB"},topics:["flutter","ui-kit","design-system"],updatedAt:new Date().toISOString()}]}}async function e(a){let b=process.env.GITHUB_TOKEN;if(!b)return console.warn("GITHUB_TOKEN is not set in environment variables. Using graceful fallback data."),d(a);let c=`
+    query($username: String!) {
+      user(login: $username) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+                contributionLevel
+              }
+            }
+          }
+        }
+        pinnedItems(first: 6, types: REPOSITORY) {
+          nodes {
+            ... on Repository {
+              id
+              name
+              description
+              url
+              homepageUrl
+              stargazerCount
+              forkCount
+              primaryLanguage {
+                name
+                color
+              }
+              repositoryTopics(first: 4) {
+                nodes {
+                  topic {
+                    name
+                  }
+                }
+              }
+              updatedAt
+            }
+          }
+        }
+        repositories(first: 6, orderBy: {field: PUSHED_AT, direction: DESC}, ownerAffiliations: OWNER, isFork: false) {
+          nodes {
+            id
+            name
+            description
+            url
+            homepageUrl
+            stargazerCount
+            forkCount
+            primaryLanguage {
+              name
+              color
+            }
+            repositoryTopics(first: 4) {
+              nodes {
+                topic {
+                  name
+                }
+              }
+            }
+            updatedAt
+          }
+        }
+      }
+    }
+  `;try{let e=await fetch("https://api.github.com/graphql",{method:"POST",headers:{Authorization:`Bearer ${b}`,"Content-Type":"application/json","User-Agent":"Next.js-Portfolio"},body:JSON.stringify({query:c,variables:{username:a}}),next:{revalidate:3600}});if(!e.ok)return console.error(`GitHub GraphQL API responded with status ${e.status}`),d(a);let f=await e.json(),g=f?.data?.user;if(!g)return console.warn(`User ${a} not found on GitHub, falling back.`),d(a);let h=g.contributionsCollection?.contributionCalendar,i=h?.weeks?.flatMap(a=>a.contributionDays.map(a=>({date:a.date,contributionCount:a.contributionCount,level:a.contributionLevel})))||[],j=(g.pinnedItems?.nodes?.length>0?g.pinnedItems.nodes:g.repositories?.nodes||[]).map(a=>({id:a.id,name:a.name,description:a.description||"No description provided.",url:a.url,homepageUrl:a.homepageUrl||null,stargazerCount:a.stargazerCount||0,forkCount:a.forkCount||0,primaryLanguage:a.primaryLanguage,topics:a.repositoryTopics?.nodes?.map(a=>a.topic.name)||[],updatedAt:a.updatedAt}));return{totalContributions:h?.totalContributions??0,days:i,repos:j}}catch(b){return console.error("Error fetching live GitHub data:",b),d(a)}}c.d(b,{i:()=>e})},21564:(a,b,c)=>{"use strict";c.d(b,{default:()=>f});var d=c(48249),e=c(67484);function f({children:a}){return(0,e.useRef)(null),(0,d.jsx)(d.Fragment,{children:a})}c(6644)},28516:(a,b,c)=>{Promise.resolve().then(c.t.bind(c,95547,23)),Promise.resolve().then(c.t.bind(c,15098,23)),Promise.resolve().then(c.t.bind(c,47644,23)),Promise.resolve().then(c.t.bind(c,33859,23)),Promise.resolve().then(c.t.bind(c,98099,23)),Promise.resolve().then(c.t.bind(c,16237,23)),Promise.resolve().then(c.t.bind(c,98562,23)),Promise.resolve().then(c.t.bind(c,36675,23))},32056:(a,b,c)=>{"use strict";c.r(b),c.d(b,{default:()=>l,metadata:()=>k});var d=c(5735),e=c(11001),f=c.n(e);c(82704);var g=c(40078),h=c(2985),i=c(41570),j=c(79715);let k={title:"Subash — Software Developer",description:"Software Engineer and Framer creator based in Syria, currently working on Templyo. Building modern, scalable, and conversion-driven web experiences.",keywords:["Majd","Software Engineer","Framer Creator","Frontend Developer","Templyo","Framer Templates","Portfolio"],authors:[{name:"Subash"}],openGraph:{title:"Subash — Software Developer",description:"Software Engineer and Framer creator building modern, scalable, and conversion-driven web experiences.",type:"website",locale:"en_US"}};function l({children:a}){return(0,d.jsx)("html",{lang:"en",className:(0,j.cn)("font-sans",f().variable),children:(0,d.jsx)("body",{className:"font-sans antialiased bg-[#f4f3f0] text-[#0f0f0f] selection:bg-[#0f0f0f] selection:text-[#f4f3f0]",children:(0,d.jsxs)(g.default,{children:[(0,d.jsx)(h.default,{}),(0,d.jsx)(i.default,{}),(0,d.jsx)("main",{className:"min-h-screen relative",children:a})]})})})}},40078:(a,b,c)=>{"use strict";c.d(b,{default:()=>d});let d=(0,c(77943).registerClientReference)(function(){throw Error("Attempted to call the default export of \"/Users/subashu/Documents/portfolio-next/components/SmoothScroll.tsx\" from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"/Users/subashu/Documents/portfolio-next/components/SmoothScroll.tsx","default")},41570:(a,b,c)=>{"use strict";c.d(b,{default:()=>d});let d=(0,c(77943).registerClientReference)(function(){throw Error("Attempted to call the default export of \"/Users/subashu/Documents/portfolio-next/components/CustomScrollbar.tsx\" from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"/Users/subashu/Documents/portfolio-next/components/CustomScrollbar.tsx","default")},44500:(a,b,c)=>{"use strict";c.d(b,{default:()=>i});var d=c(48249),e=c(29787),f=c(79420),g=c(98700),h=c(47362);function i(){let{scrollYProgress:a}=(0,e.L)(),b=(0,f.z)(a,{stiffness:300,damping:35,restDelta:.001}),c=(0,g.G)(b,[0,1],["0%","300%"]);return(0,d.jsx)("aside",{"aria-hidden":"true",className:"fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-50 pointer-events-none select-none",children:(0,d.jsx)("div",{className:"relative w-1.5 h-36 md:h-48 rounded-full bg-black/10 backdrop-blur-sm overflow-hidden flex flex-col justify-start shadow-[inset_0_0_2px_rgba(0,0,0,0.1)]",children:(0,d.jsx)(h.P.div,{style:{y:c},className:"w-full h-1/4 rounded-full bg-[#111111] shadow-sm will-change-transform"})})})}},55810:(a,b,c)=>{Promise.resolve().then(c.t.bind(c,95547,23))},60088:(a,b,c)=>{Promise.resolve().then(c.bind(c,41570)),Promise.resolve().then(c.bind(c,2985)),Promise.resolve().then(c.bind(c,40078))},69816:(a,b,c)=>{Promise.resolve().then(c.bind(c,44500)),Promise.resolve().then(c.bind(c,81275)),Promise.resolve().then(c.bind(c,21564))},73962:(a,b,c)=>{Promise.resolve().then(c.t.bind(c,81921,23))},78335:()=>{},81275:(a,b,c)=>{"use strict";c.d(b,{default:()=>j});var d=c(48249),e=c(67484),f=c(47362),g=c(98206),h=c(104);let i=[{label:"Home",href:"#hero"},{label:"About Me",href:"#about"},{label:"Services",href:"#services"},{label:"Works",href:"#works"},{label:"Testimonials",href:"#testimonials"},{label:"Thoughts",href:"#thoughts"},{label:"Contact",href:"#contact"}];function j(){let[a,b]=(0,e.useState)(!1),c=a=>{b(!1),document.querySelector(a)?.scrollIntoView({behavior:"smooth"})};return(0,d.jsx)("header",{className:"fixed top-7 left-0 right-0 z-[99999] flex justify-center px-4 pointer-events-none",children:(0,d.jsxs)(f.P.nav,{initial:{y:-15,opacity:0},animate:{y:0,opacity:1,height:a?"auto":58},transition:{height:{type:"spring",stiffness:140,damping:25,mass:.8},duration:.4,ease:[.16,1,.3,1]},className:"pointer-events-auto w-full max-w-[320px] overflow-hidden rounded-[20px] bg-[#111111] text-[#f8f7f4] shadow-2xl",children:[(0,d.jsxs)("div",{className:"flex h-[58px] shrink-0 items-center justify-between px-4",children:[(0,d.jsx)("a",{href:"#hero",onClick:a=>{a.preventDefault(),c("#hero")},className:"text-[21px] font-semibold tracking-tight",children:"Majd"}),(0,d.jsx)("button",{onClick:()=>b(a=>!a),"aria-label":a?"Close menu":"Open menu","aria-expanded":a,className:"flex h-[35px] w-[45px] items-center justify-center rounded-[8px] bg-[#f8f7f4] text-[#111111] transition-colors hover:bg-white active:scale-95",children:(0,d.jsx)(g.N,{mode:"wait",initial:!1,children:a?(0,d.jsx)(f.P.div,{initial:{rotate:-90,opacity:0,scale:.7},animate:{rotate:0,opacity:1,scale:1},exit:{rotate:90,opacity:0,scale:.7},transition:{duration:.22},children:(0,d.jsx)(h.A,{size:21,strokeWidth:2.3})},"close"):(0,d.jsx)(f.P.div,{initial:{opacity:0,scale:.7},animate:{opacity:1,scale:1},exit:{opacity:0,scale:.7},className:"flex items-center gap-[4px]",children:[0,1,2].map(a=>(0,d.jsx)(f.P.span,{animate:{y:[0,-2,0]},transition:{duration:1,repeat:1/0,delay:.12*a},className:"h-[4px] w-[4px] rounded-full bg-[#111111]"},a))},"dots")})})]}),(0,d.jsx)(g.N,{initial:!1,children:a&&(0,d.jsx)(f.P.div,{initial:{opacity:0,y:-8},animate:{opacity:1,y:0},exit:{opacity:0,y:-8},transition:{duration:.3,ease:[.16,1,.3,1]},className:"flex flex-col items-start gap-2 px-4 pb-4 pt-1",children:i.map((a,b)=>(0,d.jsx)(f.P.button,{initial:{opacity:0,x:-8},animate:{opacity:1,x:0},transition:{duration:.25,delay:.025*b,ease:[.16,1,.3,1]},onClick:()=>c(a.href),className:"group rounded-[10px] bg-[#f8f7f4] px-4 py-[9px] text-left text-[15px] font-medium leading-tight text-[#111111]",children:(0,d.jsx)("span",{className:"block transition-transform duration-300 ease-out group-hover:translate-x-1",children:a.label})},a.label))},"menu")})]})})}},82704:()=>{},96487:()=>{}};

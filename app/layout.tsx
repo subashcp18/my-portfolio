@@ -3,9 +3,10 @@ import { Archivo, Geist } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
+import CustomScrollbar from "@/components/CustomScrollbar";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -16,23 +17,21 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "Subash — Software Developer",
   description:
-    "Software Engineer and Framer creator based in Syria, currently working on Templyo. Building modern, scalable, and conversion-driven web experiences.",
+    "Software Developer and IOT Developer based in Chennai, India. Building modern, scalable, and conversion-driven web experiences.",
   keywords: [
-    "Majd",
-    "Software Engineer",
-    "Framer Creator",
-    "Frontend Developer",
-    "Templyo",
-    "Framer Templates",
+    "Subash",
+    "Software Developer",
+    "Flutter Developer",
+    "IOT Developer",
     "Portfolio",
   ],
   authors: [{ name: "Subash" }],
   openGraph: {
     title: "Subash — Software Developer",
     description:
-      "Software Engineer and Framer creator building modern, scalable, and conversion-driven web experiences.",
+      "Software Developer and IOT Developer based in Chennai, India. Building modern, scalable, and conversion-driven web experiences.",
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
   },
 };
 
@@ -43,10 +42,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body className="font-sans antialiased bg-[#f4f3f0] text-[#0f0f0f] selection:bg-[#0f0f0f] selection:text-[#f4f3f0]">
+      <body
+        suppressHydrationWarning
+        className="font-sans antialiased bg-[#f4f3f0] text-[#0f0f0f] selection:bg-[#0f0f0f] selection:text-[#f4f3f0]"
+      >
         <SmoothScroll>
           <Navbar />
-          <main className="min-h-screen relative">{children}</main>
+          <CustomScrollbar />
+          {children}
         </SmoothScroll>
       </body>
     </html>

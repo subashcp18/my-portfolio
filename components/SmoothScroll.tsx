@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { getIntroReady, subscribeIntro } from "@/lib/intro";
-import { setLenis } from "@/lib/lenis";
 
 export default function SmoothScroll({
   children,
@@ -11,7 +10,10 @@ export default function SmoothScroll({
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    // Always start at the top; the intro is designed to play from the beginning.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
 
@@ -24,14 +26,11 @@ export default function SmoothScroll({
       wheelMultiplier: 1,
       touchMultiplier: 1.5,
     });
-    setLenis(lenis);
 
-    // Locked while the loader is up, unlocked when the intro is ready.
     const sync = () => (getIntroReady() ? lenis.start() : lenis.stop());
     sync();
     const unsubscribe = subscribeIntro(sync);
 
-    // Keep the latest frame id so cleanup really stops the loop.
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
       frame = requestAnimationFrame(raf);
@@ -40,7 +39,6 @@ export default function SmoothScroll({
     return () => {
       unsubscribe();
       cancelAnimationFrame(frame);
-      setLenis(null);
       lenis.destroy();
     };
   }, []);

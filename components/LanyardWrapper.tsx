@@ -16,7 +16,7 @@ export default function LanyardWrapper() {
             <Lanyard
                 size={0.42}
                 anchor="right"
-                frontImage="/images/id_profile.png"
+                frontImage="/images/id_profile.webp"
                 employeeName="Subash"
                 employeeRole="App Developer"
                 companyName="TIC Global"

@@ -37,7 +37,7 @@ const TESTIMONIALS: Testimonial[] = [
       "Templyo completely changed how I approach building sites. Everything feels intentional and beautifully structured.",
     name: "Yakoub Kashmiri",
     title: "Marketing Director",
-    frontImage: "/images/card_cover2.png",
+    frontImage: "/images/card_cover2.webp",
     backImage: "/images/testimonial-yakoub-back.jpg",
 
     frontContent: {
@@ -58,7 +58,7 @@ const TESTIMONIALS: Testimonial[] = [
       "Everything feels intentional, from the layout to the smallest interactions.",
     name: "Daniel K.",
     title: "Indie Maker",
-    frontImage: "/images/card_cover2.png",
+    frontImage: "/images/card_cover2.webp",
     backImage: "/images/testimonial-daniel-back.jpg",
 
     frontContent: {
@@ -79,7 +79,7 @@ const TESTIMONIALS: Testimonial[] = [
       "I was able to launch my landing page in a day, and it still looks fully custom.",
     name: "Mark M.",
     title: "Startup Founder",
-    frontImage: "/images/card_cover2.png",
+    frontImage: "/images/card_cover2.webp",
     backImage: "/images/testimonial-mark-back.jpg",
 
     frontContent: {
@@ -100,7 +100,7 @@ const TESTIMONIALS: Testimonial[] = [
       "Clean structure, smooth animations, and super easy to customize.",
     name: "Omar H.",
     title: "Frontend Developer",
-    frontImage: "/images/card_cover2.png",
+    frontImage: "/images/card_cover2.webp",
     backImage: "/images/testimonial-omar-back.jpg",
 
     frontContent: {
@@ -118,10 +118,6 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-
-// --------------------------------------------------
-// SHARED CARD
-// --------------------------------------------------
 
 interface CardProps {
   item: Testimonial;
@@ -167,7 +163,6 @@ function TestimonialCard({
         }}
         className="relative h-full w-full"
       >
-        {/* FRONT */}
         <div
           className="absolute inset-0 overflow-hidden rounded-2xl bg-neutral-200 shadow-xl"
           style={{
@@ -194,7 +189,6 @@ function TestimonialCard({
           </div>
         </div>
 
-        {/* BACK */}
         <div
           className="absolute inset-0 overflow-hidden rounded-2xl bg-neutral-200 shadow-xl"
           style={{
@@ -230,31 +224,18 @@ function DesktopAnimatedCard({
   cardWidth: number;
   gap: number;
 }) {
-  // Visual order:
-  // Yakoub = left
-  // Daniel = center-left
-  // Mark = center-right
-  // Omar = right and initially on top.
-
   const visualIndex = 3 - index;
 
   const finalX =
     (visualIndex - 1.5) * (cardWidth + gap);
 
-  // Corrected rotation directions.
-  // Cards rotate outward from the stack.
   const fanRotation = [-16, -7, 7, 16];
 
   const initialRotation = [-5, -2, 2, 5];
 
-  // Omar settles first, Yakoub last.
   const movementFinish = [0.64, 0.59, 0.54, 0.49];
 
   const finish = movementFinish[index];
-
-  // --------------------------------
-  // HORIZONTAL MOVEMENT
-  // --------------------------------
 
   const x = useTransform(
     progress,
@@ -267,10 +248,6 @@ function DesktopAnimatedCard({
       finalX,
     ]
   );
-
-  // --------------------------------
-  // CARD ROTATION
-  // --------------------------------
 
   const rotate = useTransform(
     progress,
@@ -292,13 +269,6 @@ function DesktopAnimatedCard({
     ]
   );
 
-  // --------------------------------
-  // FLIP ANIMATION
-  // --------------------------------
-
-  // All start together while travelling.
-  // Rightmost card completes first.
-
   const flipStart = 0.01;
 
   const flipFinish = [0.99, 0.94, 0.88, 0.82];
@@ -312,25 +282,18 @@ function DesktopAnimatedCard({
     }
   );
 
-  // --------------------------------
-  // FLOATING ANIMATION
-  // --------------------------------
-
   const time = useTime();
 
   const floatY = useTransform(time, (latest) => {
     const scroll = progress.get();
 
-    // Absolutely no floating in initial stack.
     if (scroll <= 0.14) return 0;
 
-    // Gradually activate floating.
     const activation = Math.max(
       0,
       Math.min(1, (scroll - 0.14) / 0.38)
     );
 
-    // More noticeable movement after spreading.
     const amplitude = activation * 14;
 
     return (
@@ -358,12 +321,10 @@ function DesktopAnimatedCard({
         className="relative aspect-[3/4]"
         style={{ width: cardWidth }}
       >
-        {/* FLOATING WRAPPER */}
         <motion.div
           style={{ y: floatY }}
           className="relative h-full w-full"
         >
-          {/* FLIP WRAPPER */}
           <motion.div
             style={{
               rotateY,
@@ -371,7 +332,6 @@ function DesktopAnimatedCard({
             }}
             className="relative h-full w-full"
           >
-            {/* FRONT */}
             <div
               className="absolute inset-7 overflow-hidden rounded-xl bg-neutral-200 shadow-2xl"
               style={{
@@ -385,21 +345,9 @@ function DesktopAnimatedCard({
                 fill
                 sizes="(max-width: 1280px) 24vw, 300px"
                 className="object-cover"
-                priority={visualIndex === 3}
               />
-
-              {/* <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
-                <p className="text-base font-semibold text-white">
-                  {item.name}
-                </p>
-
-                <p className="mt-1 text-sm text-white/75">
-                  {item.title}
-                </p>
-              </div> */}
             </div>
 
-            {/* BACK */}
             <div
               className="absolute inset-0 overflow-hidden rounded-2xl bg-neutral-200 shadow-2xl"
               style={{
@@ -422,10 +370,6 @@ function DesktopAnimatedCard({
   );
 }
 
-
-// --------------------------------------------------
-// DESKTOP: STACK -> SPREAD -> ALL CARDS FLIP
-// --------------------------------------------------
 
 function DesktopTestimonials({
   viewportWidth,
@@ -451,16 +395,13 @@ function DesktopTestimonials({
     [1, 1, 0]
   );
 
-  // Container width.
   const containerWidth = Math.min(
     viewportWidth - 128,
     1440
   );
 
-  // Desktop card gap.
   const gap = 32;
 
-  // Calculate card width to fit all four cards.
   const cardWidth = Math.min(
     310,
     (containerWidth - gap * 3) / 4
@@ -474,7 +415,6 @@ function DesktopTestimonials({
     >
       <div className="sticky top-0 flex h-[100svh] w-full flex-col overflow-hidden px-8 lg:px-12 xl:px-16">
 
-        {/* HEADING */}
         <motion.div
           style={{ opacity: headingOpacity }}
           className="relative z-30 mx-auto w-full max-w-7xl pt-24 md:pt-28"
@@ -484,7 +424,6 @@ function DesktopTestimonials({
           </h2>
         </motion.div>
 
-        {/* 12 COLUMN CONTAINER */}
         <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-12 items-center">
           <div className="relative col-span-12 flex h-full items-center justify-center">
 
@@ -506,10 +445,6 @@ function DesktopTestimonials({
   );
 }
 
-
-// --------------------------------------------------
-// TABLET: 2x2 GRID, FIRST PAIR THEN SECOND PAIR FLIPS
-// --------------------------------------------------
 
 function TabletRow({
   items,
@@ -558,10 +493,8 @@ function TabletTestimonials() {
         </h2>
 
         <div className="space-y-20">
-          {/* First two flip together */}
           <TabletRow items={TESTIMONIALS.slice(0, 2)} />
 
-          {/* Second two flip together */}
           <TabletRow items={TESTIMONIALS.slice(2, 4)} />
         </div>
 
@@ -569,10 +502,6 @@ function TabletTestimonials() {
     </section>
   );
 }
-
-// --------------------------------------------------
-// MOBILE: SINGLE COLUMN, EACH CARD FLIPS INDIVIDUALLY
-// --------------------------------------------------
 
 function MobileCard({
   item,
@@ -631,10 +560,6 @@ function MobileTestimonials() {
   );
 }
 
-// --------------------------------------------------
-// MAIN RESPONSIVE COMPONENT
-// --------------------------------------------------
-
 export default function Testimonials() {
   const [screenWidth, setScreenWidth] = useState(1440);
 
@@ -652,7 +577,6 @@ export default function Testimonials() {
     };
   }, []);
 
-  // DESKTOP: 1024px and above
   if (screenWidth >= 1024) {
     return (
       <DesktopTestimonials
@@ -661,11 +585,9 @@ export default function Testimonials() {
     );
   }
 
-  // TABLET: 768px - 1023px
   if (screenWidth >= 768) {
     return <TabletTestimonials />;
   }
 
-  // MOBILE: below 768px
   return <MobileTestimonials />;
 }

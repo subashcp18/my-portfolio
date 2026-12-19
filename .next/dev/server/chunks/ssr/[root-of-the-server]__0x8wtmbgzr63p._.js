@@ -211,7 +211,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 ;
 ;
 ;
-// Monochrome color scale matching the design
 const CONTRIBUTION_COLORS = {
     NONE: "bg-[#e5e4df] hover:ring-1 hover:ring-black/20",
     FIRST_QUARTILE: "bg-[#c5c4be]",
@@ -241,22 +240,22 @@ async function SelectedWorkSection() {
                                     children: "/OPEN SOURCE & RELEASES"
                                 }, void 0, false, {
                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                    lineNumber: 27,
-                                    columnNumber: 15
+                                    lineNumber: 25,
+                                    columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                     className: "text-4xl md:text-5xl font-black uppercase tracking-tight mt-1",
                                     children: "Selected Work"
                                 }, void 0, false, {
                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                    lineNumber: 30,
-                                    columnNumber: 15
+                                    lineNumber: 28,
+                                    columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                            lineNumber: 26,
-                            columnNumber: 13
+                            lineNumber: 24,
+                            columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                             className: "self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-900 text-sm font-semibold hover:bg-neutral-900 hover:text-white transition-colors",
@@ -268,27 +267,27 @@ async function SelectedWorkSection() {
                                     children: "View All Repos"
                                 }, void 0, false, {
                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                    lineNumber: 40,
-                                    columnNumber: 15
+                                    lineNumber: 38,
+                                    columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     children: "↗"
                                 }, void 0, false, {
                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                    lineNumber: 41,
-                                    columnNumber: 15
+                                    lineNumber: 39,
+                                    columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                            lineNumber: 34,
-                            columnNumber: 13
+                            lineNumber: 32,
+                            columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                    lineNumber: 25,
-                    columnNumber: 11
+                    lineNumber: 23,
+                    columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "w-full bg-white rounded-3xl p-6 md:p-8 border border-black/5 shadow-sm",
@@ -306,8 +305,8 @@ async function SelectedWorkSection() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                                            lineNumber: 49,
-                                            columnNumber: 17
+                                            lineNumber: 46,
+                                            columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "text-sm text-neutral-500 font-normal",
@@ -317,14 +316,14 @@ async function SelectedWorkSection() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                                            lineNumber: 52,
-                                            columnNumber: 17
+                                            lineNumber: 49,
+                                            columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                    lineNumber: 48,
-                                    columnNumber: 15
+                                    lineNumber: 45,
+                                    columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "flex items-center gap-4",
@@ -336,76 +335,76 @@ async function SelectedWorkSection() {
                                                     children: "Less"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 59,
-                                                    columnNumber: 19
+                                                    lineNumber: 55,
+                                                    columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "w-2.5 h-2.5 rounded-[2px] bg-[#e5e4df]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 60,
-                                                    columnNumber: 19
+                                                    lineNumber: 56,
+                                                    columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "w-2.5 h-2.5 rounded-[2px] bg-[#c5c4be]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 61,
-                                                    columnNumber: 19
+                                                    lineNumber: 57,
+                                                    columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "w-2.5 h-2.5 rounded-[2px] bg-[#888782]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 62,
-                                                    columnNumber: 19
+                                                    lineNumber: 58,
+                                                    columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "w-2.5 h-2.5 rounded-[2px] bg-[#454442]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 63,
-                                                    columnNumber: 19
+                                                    lineNumber: 59,
+                                                    columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "w-2.5 h-2.5 rounded-[2px] bg-[#111111]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 64,
-                                                    columnNumber: 19
+                                                    lineNumber: 60,
+                                                    columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: "More"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 65,
-                                                    columnNumber: 19
+                                                    lineNumber: 61,
+                                                    columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                                            lineNumber: 58,
-                                            columnNumber: 17
+                                            lineNumber: 54,
+                                            columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             className: "text-xs font-mono text-neutral-400 uppercase hidden sm:inline",
                                             children: "LIVE METRICS"
                                         }, void 0, false, {
                                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                                            lineNumber: 67,
-                                            columnNumber: 17
+                                            lineNumber: 63,
+                                            columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                    lineNumber: 56,
-                                    columnNumber: 15
+                                    lineNumber: 53,
+                                    columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                            lineNumber: 47,
-                            columnNumber: 13
+                            lineNumber: 44,
+                            columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "overflow-x-auto pb-2 scrollbar-none touch-pan-x",
@@ -416,28 +415,28 @@ async function SelectedWorkSection() {
                                         className: `w-3 h-3 md:w-3.5 md:h-3.5 rounded-[3px] transition-transform hover:scale-125 cursor-pointer ${CONTRIBUTION_COLORS[day.level] || CONTRIBUTION_COLORS.NONE}`
                                     }, `${day.date}-${idx}`, false, {
                                         fileName: "[project]/components/SelectedWorkSection.tsx",
-                                        lineNumber: 77,
-                                        columnNumber: 19
+                                        lineNumber: 72,
+                                        columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/components/SelectedWorkSection.tsx",
-                                lineNumber: 75,
-                                columnNumber: 15
+                                lineNumber: 70,
+                                columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                            lineNumber: 74,
-                            columnNumber: 13
+                            lineNumber: 69,
+                            columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                    lineNumber: 46,
-                    columnNumber: 11
+                    lineNumber: 43,
+                    columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "grid grid-cols-1 md:grid-cols-2 gap-6 pt-4",
-                    children: repos.map((repo, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
+                    children: repos.map((repo)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                             className: "group flex flex-col justify-between p-6 bg-white rounded-2xl border border-black/5 hover:border-black/20 shadow-sm transition-all duration-200 h-full",
                             href: repo.url,
                             rel: "noopener noreferrer",
@@ -453,36 +452,36 @@ async function SelectedWorkSection() {
                                                     children: repo.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 101,
-                                                    columnNumber: 21
+                                                    lineNumber: 95,
+                                                    columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200",
                                                     children: "↗"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 104,
-                                                    columnNumber: 21
+                                                    lineNumber: 98,
+                                                    columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                                            lineNumber: 100,
-                                            columnNumber: 19
+                                            lineNumber: 94,
+                                            columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "text-sm text-neutral-600 line-clamp-2 mt-2 leading-relaxed",
                                             children: repo.description
                                         }, void 0, false, {
                                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                                            lineNumber: 108,
-                                            columnNumber: 19
+                                            lineNumber: 102,
+                                            columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                    lineNumber: 99,
-                                    columnNumber: 17
+                                    lineNumber: 93,
+                                    columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "flex items-center gap-2 flex-wrap pt-6 mt-auto",
@@ -497,15 +496,15 @@ async function SelectedWorkSection() {
                                                     }
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                    lineNumber: 117,
-                                                    columnNumber: 25
+                                                    lineNumber: 111,
+                                                    columnNumber: 23
                                                 }, this),
                                                 repo.primaryLanguage.name
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                                            lineNumber: 115,
-                                            columnNumber: 21
+                                            lineNumber: 109,
+                                            columnNumber: 19
                                         }, this),
                                         repo.topics.slice(0, 3).map((topic)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "text-xs font-medium px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600",
@@ -515,8 +514,8 @@ async function SelectedWorkSection() {
                                                 ]
                                             }, topic, true, {
                                                 fileName: "[project]/components/SelectedWorkSection.tsx",
-                                                lineNumber: 126,
-                                                columnNumber: 21
+                                                lineNumber: 120,
+                                                columnNumber: 19
                                             }, this)),
                                         repo.stargazerCount > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             className: "text-xs text-neutral-500 ml-auto font-mono",
@@ -526,35 +525,35 @@ async function SelectedWorkSection() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                                            lineNumber: 134,
-                                            columnNumber: 21
+                                            lineNumber: 128,
+                                            columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                                    lineNumber: 113,
-                                    columnNumber: 17
+                                    lineNumber: 107,
+                                    columnNumber: 15
                                 }, this)
                             ]
                         }, repo.url, true, {
                             fileName: "[project]/components/SelectedWorkSection.tsx",
-                            lineNumber: 92,
-                            columnNumber: 15
+                            lineNumber: 86,
+                            columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/components/SelectedWorkSection.tsx",
-                    lineNumber: 90,
+                    lineNumber: 84,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/SelectedWorkSection.tsx",
-            lineNumber: 23,
+            lineNumber: 22,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/SelectedWorkSection.tsx",
-        lineNumber: 22,
+        lineNumber: 21,
         columnNumber: 5
     }, this);
 }
@@ -625,13 +624,11 @@ __turbopack_context__.n(__TURBOPACK__imported__module__$5b$project$5d2f$componen
 "[project]/lib/github.ts [app-rsc] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
-// lib/github.ts
 __turbopack_context__.s([
     "fetchGitHubData",
     ()=>fetchGitHubData
 ]);
 const GITHUB_GRAPHQL_API = "https://api.github.com/graphql";
-// Fallback generator when GITHUB_TOKEN is not configured or rate-limited
 function getFallbackData(username) {
     const totalWeeks = 52;
     const daysPerWeek = 7;
@@ -894,17 +891,16 @@ async function fetchGitHubData(username) {
                     contributionCount: d.contributionCount,
                     level: d.contributionLevel
                 }))) || [];
-        // Prioritize pinned repositories; fallback to recent pushed repos
-        const rawRepos = user.pinnedItems?.nodes?.length > 0 ? user.pinnedItems.nodes : user.repositories?.nodes || [];
+        const rawRepos = user.pinnedItems?.nodes?.length ? user.pinnedItems.nodes : user.repositories?.nodes || [];
         const repos = rawRepos.map((repo)=>({
                 id: repo.id,
                 name: repo.name,
                 description: repo.description || "No description provided.",
                 url: repo.url,
-                homepageUrl: repo.homepageUrl || null,
+                homepageUrl: repo.homepageUrl ?? undefined,
                 stargazerCount: repo.stargazerCount || 0,
                 forkCount: repo.forkCount || 0,
-                primaryLanguage: repo.primaryLanguage,
+                primaryLanguage: repo.primaryLanguage ?? undefined,
                 topics: repo.repositoryTopics?.nodes?.map((node)=>node.topic.name) || [],
                 updatedAt: repo.updatedAt
             }));

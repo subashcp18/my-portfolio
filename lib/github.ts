@@ -1,5 +1,3 @@
-// lib/github.ts
-
 export interface GitHubContributionDay {
   date: string;
   contributionCount: number;
@@ -28,9 +26,61 @@ export interface GitHubProfileData {
   repos: GitHubRepo[];
 }
 
+interface GraphQLContributionDay {
+  date: string;
+  contributionCount: number;
+  contributionLevel: GitHubContributionDay["level"];
+}
+
+interface GraphQLWeek {
+  contributionDays: GraphQLContributionDay[];
+}
+
+interface GraphQLTopicNode {
+  topic: {
+    name: string;
+  };
+}
+
+interface GraphQLRepoNode {
+  id: string;
+  name: string;
+  description: string | null;
+  url: string;
+  homepageUrl: string | null;
+  stargazerCount: number;
+  forkCount: number;
+  primaryLanguage: {
+    name: string;
+    color: string;
+  } | null;
+  repositoryTopics?: {
+    nodes: GraphQLTopicNode[];
+  };
+  updatedAt: string;
+}
+
+interface GraphQLUserResponse {
+  data?: {
+    user?: {
+      contributionsCollection?: {
+        contributionCalendar?: {
+          totalContributions: number;
+          weeks?: GraphQLWeek[];
+        };
+      };
+      pinnedItems?: {
+        nodes: GraphQLRepoNode[];
+      };
+      repositories?: {
+        nodes: GraphQLRepoNode[];
+      };
+    };
+  };
+}
+
 const GITHUB_GRAPHQL_API = "https://api.github.com/graphql";
 
-// Fallback generator when GITHUB_TOKEN is not configured or rate-limited
 function getFallbackData(username: string): GitHubProfileData {
   const totalWeeks = 52;
   const daysPerWeek = 7;
@@ -233,7 +283,7 @@ export async function fetchGitHubData(username: string): Promise<GitHubProfileDa
         "User-Agent": "Next.js-Portfolio",
       },
       body: JSON.stringify({ query, variables: { username } }),
-      next: { revalidate: 3600 }, // Cache on server for 1 hour
+      next: { revalidate: 3600 },
     });
 
     if (!response.ok) {
@@ -241,7 +291,7 @@ export async function fetchGitHubData(username: string): Promise<GitHubProfileDa
       return getFallbackData(username);
     }
 
-    const json = await response.json();
+    const json = (await response.json()) as GraphQLUserResponse;
     const user = json?.data?.user;
     if (!user) {
       console.warn(`User ${username} not found on GitHub, falling back.`);
@@ -250,30 +300,29 @@ export async function fetchGitHubData(username: string): Promise<GitHubProfileDa
 
     const calendar = user.contributionsCollection?.contributionCalendar;
     const days: GitHubContributionDay[] =
-      calendar?.weeks?.flatMap((week: any) =>
-        week.contributionDays.map((d: any) => ({
+      calendar?.weeks?.flatMap((week) =>
+        week.contributionDays.map((d) => ({
           date: d.date,
           contributionCount: d.contributionCount,
           level: d.contributionLevel,
         }))
       ) || [];
 
-    // Prioritize pinned repositories; fallback to recent pushed repos
     const rawRepos =
-      user.pinnedItems?.nodes?.length > 0
+      user.pinnedItems?.nodes?.length
         ? user.pinnedItems.nodes
         : user.repositories?.nodes || [];
 
-    const repos: GitHubRepo[] = rawRepos.map((repo: any) => ({
+    const repos: GitHubRepo[] = rawRepos.map((repo) => ({
       id: repo.id,
       name: repo.name,
       description: repo.description || "No description provided.",
       url: repo.url,
-      homepageUrl: repo.homepageUrl || null,
+      homepageUrl: repo.homepageUrl ?? undefined,
       stargazerCount: repo.stargazerCount || 0,
       forkCount: repo.forkCount || 0,
-      primaryLanguage: repo.primaryLanguage,
-      topics: repo.repositoryTopics?.nodes?.map((node: any) => node.topic.name) || [],
+      primaryLanguage: repo.primaryLanguage ?? undefined,
+      topics: repo.repositoryTopics?.nodes?.map((node) => node.topic.name) || [],
       updatedAt: repo.updatedAt,
     }));
 
@@ -287,4 +336,3 @@ export async function fetchGitHubData(username: string): Promise<GitHubProfileDa
     return getFallbackData(username);
   }
 }
-

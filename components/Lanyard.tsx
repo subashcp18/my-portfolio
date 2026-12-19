@@ -183,7 +183,6 @@ const CARD_SIZES: Record<string, [number, number]> = {
   portrait: [1.6, 2.25],
   landscape: [2.25, 1.6]
 };
-const ANCHORS: Record<string, number> = { left: 0.27, center: 0.5, right: 0.73 };
 const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;
@@ -898,37 +897,36 @@ const Lanyard = ({
   const settingsRef = useRef<Settings | null>(null);
   const applyRef = useRef<(() => void) | null>(null);
 
-  settingsRef.current = {
-    frontImage,
-    backImage,
-    employeeName,
-    employeeRole,
-    companyName,
-    employeeId,
-    portfolioUrl,
-    email,
-    department,
-    imageFit: imageFit === 'contain' ? 'contain' : 'cover',
-    cardColor,
-    orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
-    finish,
-    cornerRadius,
-    size,
-    anchor,
-    strapLength,
-    strapImage,
-    strapColor,
-    strapWidth,
-    metal,
-    gravity,
-    damping,
-    elasticity,
-    breeze,
-    interactive,
-    intro
-  };
-
   useEffect(() => {
+    settingsRef.current = {
+      frontImage,
+      backImage,
+      employeeName,
+      employeeRole,
+      companyName,
+      employeeId,
+      portfolioUrl,
+      email,
+      department,
+      imageFit: imageFit === 'contain' ? 'contain' : 'cover',
+      cardColor,
+      orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
+      finish,
+      cornerRadius,
+      size,
+      anchor,
+      strapLength,
+      strapImage,
+      strapColor,
+      strapWidth,
+      metal,
+      gravity,
+      damping,
+      elasticity,
+      breeze,
+      interactive,
+      intro
+    };
     applyRef.current?.();
   });
 
@@ -948,6 +946,7 @@ const Lanyard = ({
     renderer.toneMappingExposure = 1;
     const canvas = renderer.domElement;
     canvas.className = 'block w-full h-full';
+    canvas.style.touchAction = 'pan-y';
     canvas.setAttribute('aria-hidden', 'true');
     container.appendChild(canvas);
 
@@ -1085,7 +1084,6 @@ const Lanyard = ({
         backTexture.dispose();
       }
 
-      // Build the QR matrix locally so the back face can draw custom dotted modules.
       let qrCode: QRCodeMatrix | null = null;
       try {
         qrCode = QRCode.create(s.portfolioUrl, {
@@ -1117,10 +1115,7 @@ const frameView = () => {
   const s = settingsRef.current!;
   const aspect = view.width / view.height;
 
-  // Fit the card to the full interaction canvas,
-  // while keeping room for the hanging strap.
-  let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
-  const minimumWidth = layout.width / 0.45;
+  const viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
   const viewWidth = viewHeight * aspect;
 
   camera.aspect = aspect;
@@ -1250,7 +1245,7 @@ const frameView = () => {
         clampMesh.geometry.dispose();
         clampMesh.geometry = buildClampGeometry(strapScale);
       }
-      canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
+      canvas.style.touchAction = 'pan-y';
 
       applied = { layoutKey, framingKey, imageKey, faceKey, strapColor: s.strapColor, strapScale };
       start();

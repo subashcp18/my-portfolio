@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -9,7 +8,7 @@ const NAV_LINKS = [
   { label: "Home", href: "#hero" },
   { label: "About Me", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Works", href: "#works" },
+  { label: "Works", href: "#activity" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "Thoughts", href: "#thoughts" },
   { label: "Contact", href: "#contact" },
@@ -47,7 +46,6 @@ export default function Navbar() {
         }}
         className="pointer-events-auto w-full max-w-[320px] overflow-hidden rounded-[20px] bg-[#111111] text-[#f8f7f4] shadow-2xl"
       >
-        {/* Navbar Header */}
         <div className="flex h-[58px] shrink-0 items-center justify-between px-4">
           <a
             href="#hero"
@@ -60,7 +58,6 @@ export default function Navbar() {
             Subash
           </a>
 
-          {/* Animated Toggle */}
           <button
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -104,7 +101,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Expandable Menu */}
         <AnimatePresence initial={false}>
           {isOpen && (
             <motion.div

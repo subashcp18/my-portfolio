@@ -65,11 +65,11 @@
 html, :host {
   -webkit-text-size-adjust: 100%;
   tab-size: 4;
+  line-height: 1.5;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   font-feature-settings: normal;
   font-variation-settings: normal;
   -webkit-tap-highlight-color: transparent;
-  font-family: ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
-  line-height: 1.5;
 }
 
 body {
@@ -341,7 +341,7 @@ body {
 }
 
 html {
-  font-family: ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
 .\!container {
@@ -400,18 +400,6 @@ html {
   .container {
     max-width: 1536px;
   }
-}
-
-.sr-only {
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  position: absolute;
-  overflow: hidden;
 }
 
 .pointer-events-none {
@@ -1210,10 +1198,6 @@ html {
   border-radius: var(--radius);
 }
 
-.rounded-md {
-  border-radius: calc(var(--radius) - 2px);
-}
-
 .rounded-xl {
   border-radius: .75rem;
 }
@@ -1256,10 +1240,6 @@ html {
   border-color: #d4d4d466;
 }
 
-.border-neutral-300\/50 {
-  border-color: #d4d4d480;
-}
-
 .border-neutral-300\/60 {
   border-color: #d4d4d499;
 }
@@ -1276,10 +1256,6 @@ html {
 .border-neutral-900 {
   --tw-border-opacity: 1;
   border-color: rgb(23 23 23 / var(--tw-border-opacity, 1));
-}
-
-.border-transparent {
-  border-color: #0000;
 }
 
 .border-white\/10 {
@@ -1353,15 +1329,6 @@ html {
   background-color: #0000001a;
 }
 
-.bg-black\/5 {
-  background-color: #0000000d;
-}
-
-.bg-blue-500 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(59 130 246 / var(--tw-bg-opacity, 1));
-}
-
 .bg-emerald-500 {
   --tw-bg-opacity: 1;
   background-color: rgb(16 185 129 / var(--tw-bg-opacity, 1));
@@ -1408,10 +1375,6 @@ html {
 
 .bg-white\/50 {
   background-color: #ffffff80;
-}
-
-.bg-white\/\[0\.06\] {
-  background-color: #ffffff0f;
 }
 
 .bg-gradient-to-l {
@@ -1674,12 +1637,16 @@ html {
   text-align: right;
 }
 
+.font-display {
+  font-family: var(--font-archivo), system-ui, -apple-system, sans-serif;
+}
+
 .font-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
 }
 
 .font-sans {
-  font-family: ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
 .text-2xl {
@@ -2179,6 +2146,12 @@ html.lenis, html.lenis body {
   animation: 30s linear infinite marquee-right;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left, .animate-marquee-right {
+    animation: none;
+  }
+}
+
 .selection\:bg-\[\#0f0f0f\] ::selection {
   --tw-bg-opacity: 1;
   background-color: rgb(15 15 15 / var(--tw-bg-opacity, 1));
@@ -2235,10 +2208,6 @@ html.lenis, html.lenis body {
 
 .hover\:bg-white\/20:hover {
   background-color: #fff3;
-}
-
-.hover\:bg-white\/\[0\.12\]:hover {
-  background-color: #ffffff1f;
 }
 
 .hover\:text-black:hover {
@@ -2331,11 +2300,6 @@ html.lenis, html.lenis body {
 .group:hover .group-hover\:border-black {
   --tw-border-opacity: 1;
   border-color: rgb(0 0 0 / var(--tw-border-opacity, 1));
-}
-
-.group:hover .group-hover\:border-neutral-300 {
-  --tw-border-opacity: 1;
-  border-color: rgb(212 212 212 / var(--tw-border-opacity, 1));
 }
 
 .group:hover .group-hover\:bg-white {
@@ -2431,10 +2395,6 @@ html.lenis, html.lenis body {
 
   .sm\:flex-row {
     flex-direction: row;
-  }
-
-  .sm\:items-end {
-    align-items: flex-end;
   }
 
   .sm\:items-center {
@@ -2592,10 +2552,6 @@ html.lenis, html.lenis body {
     align-items: baseline;
   }
 
-  .md\:gap-10 {
-    gap: 2.5rem;
-  }
-
   .md\:gap-6 {
     gap: 1.5rem;
   }
@@ -2698,11 +2654,6 @@ html.lenis, html.lenis body {
 
   .md\:pt-48 {
     padding-top: 12rem;
-  }
-
-  .md\:text-2xl {
-    font-size: 1.5rem;
-    line-height: 2rem;
   }
 
   .md\:text-3xl {

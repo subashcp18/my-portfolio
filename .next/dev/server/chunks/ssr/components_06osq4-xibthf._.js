@@ -51,7 +51,7 @@ function About() {
                                 children: "Hey!"
                             }, void 0, false, {
                                 fileName: "[project]/components/About.tsx",
-                                lineNumber: 25,
+                                lineNumber: 21,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -59,13 +59,13 @@ function About() {
                                 children: "I'm Subash, a software developer based in India, passionate about building meaningful digital experiences and turning ideas into reality."
                             }, void 0, false, {
                                 fileName: "[project]/components/About.tsx",
-                                lineNumber: 29,
+                                lineNumber: 25,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/About.tsx",
-                        lineNumber: 18,
+                        lineNumber: 14,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -75,12 +75,12 @@ function About() {
                             className: "\n                relative\n                w-full\n                max-w-[420px]\n                aspect-[4/5]\n                rounded-xl\n              "
                         }, void 0, false, {
                             fileName: "[project]/components/About.tsx",
-                            lineNumber: 36,
+                            lineNumber: 31,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/About.tsx",
-                        lineNumber: 35,
+                        lineNumber: 30,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -115,20 +115,20 @@ function About() {
                                         children: "I'm a software developer and freelancer who enjoys building intuitive applications and solving real-world problems. My work revolves around creating clean interfaces, smooth user experiences, and well-structured solutions."
                                     }, void 0, false, {
                                         fileName: "[project]/components/About.tsx",
-                                        lineNumber: 57,
+                                        lineNumber: 51,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         children: "My journey spans mobile and web development, freelance projects, and exploring the world of IoT. I enjoy experimenting with hardware, connecting devices, and bringing ideas to life through technology. I'm always curious to learn, explore new possibilities, and build things that make a difference."
                                     }, void 0, false, {
                                         fileName: "[project]/components/About.tsx",
-                                        lineNumber: 61,
+                                        lineNumber: 55,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/About.tsx",
-                                lineNumber: 56,
+                                lineNumber: 50,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -141,47 +141,47 @@ function About() {
                                             children: "Get Started"
                                         }, void 0, false, {
                                             fileName: "[project]/components/About.tsx",
-                                            lineNumber: 71,
+                                            lineNumber: 65,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/components/About.tsx",
-                                            lineNumber: 72,
+                                            lineNumber: 66,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/About.tsx",
-                                    lineNumber: 67,
+                                    lineNumber: 61,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/About.tsx",
-                                lineNumber: 66,
+                                lineNumber: 60,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/About.tsx",
-                        lineNumber: 49,
+                        lineNumber: 43,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/About.tsx",
-                lineNumber: 15,
+                lineNumber: 13,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/About.tsx",
-            lineNumber: 14,
+            lineNumber: 12,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/About.tsx",
-        lineNumber: 9,
+        lineNumber: 8,
         columnNumber: 5
     }, this);
 }
@@ -224,7 +224,7 @@ const QUICK_LINKS = [
     },
     {
         label: "Works",
-        href: "#works"
+        href: "#activity"
     },
     {
         label: "Contact",
@@ -237,7 +237,6 @@ const PHRASE_WORDS = [
     "together!"
 ];
 function ContactAndFooter() {
-    // Pinned Stage Scroll Progress
     const pinnedTrackRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
     const { scrollYProgress } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$scroll$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useScroll"])({
         target: pinnedTrackRef,
@@ -246,7 +245,6 @@ function ContactAndFooter() {
             "end end"
         ]
     });
-    // Active fill bar scales from 0% to 100%
     const lineWidth = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$transform$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useTransform"])(scrollYProgress, [
         0,
         0.88
@@ -254,7 +252,6 @@ function ContactAndFooter() {
         "0%",
         "100%"
     ]);
-    // Slight fade & scale down as pinned stage releases into form
     const pinnedStageOpacity = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$transform$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useTransform"])(scrollYProgress, [
         0.88,
         1
@@ -269,7 +266,6 @@ function ContactAndFooter() {
         1,
         0.98
     ]);
-    // Perpetual 2-second loop for kinetic ticker animation
     const [activeCycle, setActiveCycle] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         const interval = setInterval(()=>{
@@ -277,7 +273,6 @@ function ContactAndFooter() {
         }, 2000);
         return ()=>clearInterval(interval);
     }, []);
-    // Form State
     const [formState, setFormState] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])({
         name: "",
         email: "",
@@ -360,7 +355,7 @@ function ContactAndFooter() {
                                         className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
                                     }, void 0, false, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 97,
+                                        lineNumber: 85,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -368,20 +363,18 @@ function ContactAndFooter() {
                                         children: "/AVAILABLE FOR SELECT PROJECTS"
                                     }, void 0, false, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 98,
+                                        lineNumber: 86,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                lineNumber: 90,
+                                lineNumber: 78,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                className: "font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[#111111] text-center uppercase select-none leading-none flex flex-wrap justify-center gap-x-4 md:gap-x-6 gap-y-2",
+                                className: "font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[#111111] text-center uppercase select-none leading-none flex flex-wrap justify-center gap-x-4 md:gap-x-6 gap-y-2",
                                 children: PHRASE_WORDS.map((word, wordIndex)=>{
-                                    // Determine whether this word should execute its slide-up flip
-                                    // Stagger each word slightly (wordIndex * 120ms) inside every 2s cycle
                                     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: "overflow-hidden relative inline-flex h-[1.12em] items-baseline",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -414,23 +407,23 @@ function ContactAndFooter() {
                                                 children: word
                                             }, `${word}-${activeCycle}`, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 114,
+                                                lineNumber: 99,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                            lineNumber: 113,
+                                            lineNumber: 98,
                                             columnNumber: 21
                                         }, this)
                                     }, word, false, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 109,
+                                        lineNumber: 94,
                                         columnNumber: 19
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                lineNumber: 104,
+                                lineNumber: 91,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -445,12 +438,12 @@ function ContactAndFooter() {
                                             className: "h-full bg-[#111111] rounded-full will-change-transform"
                                         }, void 0, false, {
                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                            lineNumber: 139,
+                                            lineNumber: 121,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 137,
+                                        lineNumber: 120,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -458,29 +451,29 @@ function ContactAndFooter() {
                                         children: "Scroll to Connect"
                                     }, void 0, false, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 146,
+                                        lineNumber: 127,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                lineNumber: 135,
+                                lineNumber: 119,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/ContactAndFooter.tsx",
-                        lineNumber: 81,
+                        lineNumber: 70,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/ContactAndFooter.tsx",
-                    lineNumber: 80,
+                    lineNumber: 69,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/ContactAndFooter.tsx",
-                lineNumber: 79,
+                lineNumber: 68,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -514,7 +507,7 @@ function ContactAndFooter() {
                                                 children: "Let's talk."
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 169,
+                                                lineNumber: 146,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -522,13 +515,13 @@ function ContactAndFooter() {
                                                 children: "Have a project or need help? Fill out the form, and we'll get back to you soon."
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 172,
+                                                lineNumber: 149,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 168,
+                                        lineNumber: 145,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -544,12 +537,12 @@ function ContactAndFooter() {
                                                     className: "w-4 h-4 fill-current"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                                    lineNumber: 187,
+                                                    lineNumber: 163,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 180,
+                                                lineNumber: 156,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -562,12 +555,12 @@ function ContactAndFooter() {
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                                    lineNumber: 196,
+                                                    lineNumber: 172,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 189,
+                                                lineNumber: 165,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -580,24 +573,24 @@ function ContactAndFooter() {
                                                     className: "w-4 h-4 fill-current"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                                    lineNumber: 205,
+                                                    lineNumber: 181,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 198,
+                                                lineNumber: 174,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 179,
+                                        lineNumber: 155,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                lineNumber: 161,
+                                lineNumber: 138,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -636,12 +629,12 @@ function ContactAndFooter() {
                                                     className: "w-6 h-6"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                                    lineNumber: 226,
+                                                    lineNumber: 201,
                                                     columnNumber: 23
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 225,
+                                                lineNumber: 200,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -649,7 +642,7 @@ function ContactAndFooter() {
                                                 children: "Message Received!"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 228,
+                                                lineNumber: 203,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -661,7 +654,7 @@ function ContactAndFooter() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 231,
+                                                lineNumber: 206,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -677,13 +670,13 @@ function ContactAndFooter() {
                                                 children: "Send another message"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 235,
+                                                lineNumber: 210,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 220,
+                                        lineNumber: 195,
                                         columnNumber: 19
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                                         onSubmit: handleSubmit,
@@ -698,7 +691,7 @@ function ContactAndFooter() {
                                                         children: "Name"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                                        lineNumber: 249,
+                                                        lineNumber: 223,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -714,13 +707,13 @@ function ContactAndFooter() {
                                                         className: "bg-transparent border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                                        lineNumber: 255,
+                                                        lineNumber: 229,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 248,
+                                                lineNumber: 222,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -732,7 +725,7 @@ function ContactAndFooter() {
                                                         children: "Email"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                                        lineNumber: 270,
+                                                        lineNumber: 243,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -748,13 +741,13 @@ function ContactAndFooter() {
                                                         className: "bg-transparent border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                                        lineNumber: 276,
+                                                        lineNumber: 249,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 269,
+                                                lineNumber: 242,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -766,7 +759,7 @@ function ContactAndFooter() {
                                                         children: "Your Project"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                                        lineNumber: 291,
+                                                        lineNumber: 263,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -781,13 +774,13 @@ function ContactAndFooter() {
                                                         className: "bg-transparent border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors resize-none"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                                        lineNumber: 297,
+                                                        lineNumber: 269,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 290,
+                                                lineNumber: 262,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -798,7 +791,7 @@ function ContactAndFooter() {
                                                     className: "w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                                    lineNumber: 316,
+                                                    lineNumber: 287,
                                                     columnNumber: 25
                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                                     children: [
@@ -806,57 +799,57 @@ function ContactAndFooter() {
                                                             children: "Submit"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                                            lineNumber: 319,
+                                                            lineNumber: 290,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$send$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Send$3e$__["Send"], {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                                            lineNumber: 320,
+                                                            lineNumber: 291,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                                    lineNumber: 318,
+                                                    lineNumber: 289,
                                                     columnNumber: 25
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                                lineNumber: 310,
+                                                lineNumber: 281,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 246,
+                                        lineNumber: 221,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                    lineNumber: 218,
+                                    lineNumber: 193,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                lineNumber: 211,
+                                lineNumber: 186,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/ContactAndFooter.tsx",
-                        lineNumber: 159,
+                        lineNumber: 137,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/ContactAndFooter.tsx",
-                    lineNumber: 158,
+                    lineNumber: 136,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/ContactAndFooter.tsx",
-                lineNumber: 157,
+                lineNumber: 135,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
@@ -874,12 +867,12 @@ function ContactAndFooter() {
                                         children: "Scaling Start-ups for Growth."
                                     }, void 0, false, {
                                         fileName: "[project]/components/ContactAndFooter.tsx",
-                                        lineNumber: 340,
+                                        lineNumber: 307,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                    lineNumber: 339,
+                                    lineNumber: 306,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -890,7 +883,7 @@ function ContactAndFooter() {
                                             children: "/Quick links"
                                         }, void 0, false, {
                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                            lineNumber: 347,
+                                            lineNumber: 313,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -901,18 +894,18 @@ function ContactAndFooter() {
                                                     children: link.label
                                                 }, link.label, false, {
                                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                                    lineNumber: 352,
+                                                    lineNumber: 318,
                                                     columnNumber: 19
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                            lineNumber: 350,
+                                            lineNumber: 316,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                    lineNumber: 346,
+                                    lineNumber: 312,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -923,7 +916,7 @@ function ContactAndFooter() {
                                             children: "/Contact"
                                         }, void 0, false, {
                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                            lineNumber: 365,
+                                            lineNumber: 330,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -932,7 +925,7 @@ function ContactAndFooter() {
                                             children: "subashtechmaverick@gmail.com"
                                         }, void 0, false, {
                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                            lineNumber: 368,
+                                            lineNumber: 333,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -940,19 +933,19 @@ function ContactAndFooter() {
                                             children: "Chennai , Tamil Nadu , India"
                                         }, void 0, false, {
                                             fileName: "[project]/components/ContactAndFooter.tsx",
-                                            lineNumber: 374,
+                                            lineNumber: 339,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                    lineNumber: 364,
+                                    lineNumber: 329,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/ContactAndFooter.tsx",
-                            lineNumber: 337,
+                            lineNumber: 305,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -966,34 +959,34 @@ function ContactAndFooter() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/ContactAndFooter.tsx",
-                                    lineNumber: 383,
+                                    lineNumber: 347,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/ContactAndFooter.tsx",
-                                lineNumber: 382,
+                                lineNumber: 346,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/ContactAndFooter.tsx",
-                            lineNumber: 381,
+                            lineNumber: 345,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/ContactAndFooter.tsx",
-                    lineNumber: 336,
+                    lineNumber: 304,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/ContactAndFooter.tsx",
-                lineNumber: 335,
+                lineNumber: 303,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/ContactAndFooter.tsx",
-        lineNumber: 75,
+        lineNumber: 67,
         columnNumber: 5
     }, this);
 }
@@ -1075,17 +1068,17 @@ function Experience() {
                     className: "pointer-events-auto absolute inset-0",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$LanyardWrapper$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                         fileName: "[project]/components/Experience.tsx",
-                        lineNumber: 66,
+                        lineNumber: 64,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/Experience.tsx",
-                    lineNumber: 65,
+                    lineNumber: 63,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/Experience.tsx",
-                lineNumber: 64,
+                lineNumber: 62,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1120,7 +1113,7 @@ function Experience() {
                                             children: "Experience"
                                         }, void 0, false, {
                                             fileName: "[project]/components/Experience.tsx",
-                                            lineNumber: 92,
+                                            lineNumber: 85,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].p, {
@@ -1133,18 +1126,18 @@ function Experience() {
                                             children: "Solutions to build, launch, and scale mobile applications."
                                         }, void 0, false, {
                                             fileName: "[project]/components/Experience.tsx",
-                                            lineNumber: 100,
+                                            lineNumber: 93,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/Experience.tsx",
-                                    lineNumber: 78,
+                                    lineNumber: 71,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "flex flex-col",
-                                    children: EXPERIENCES.map((experience, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
+                                    children: EXPERIENCES.map((experience)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
                                             initial: "hidden",
                                             whileInView: "visible",
                                             viewport: {
@@ -1175,7 +1168,7 @@ function Experience() {
                                                                     children: experience.number
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/Experience.tsx",
-                                                                    lineNumber: 140,
+                                                                    lineNumber: 128,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].h3, {
@@ -1188,13 +1181,13 @@ function Experience() {
                                                                     children: experience.title
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/Experience.tsx",
-                                                                    lineNumber: 149,
+                                                                    lineNumber: 136,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/Experience.tsx",
-                                                            lineNumber: 137,
+                                                            lineNumber: 127,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1207,23 +1200,23 @@ function Experience() {
                                                                     className: "h-4 w-4 text-black"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/Experience.tsx",
-                                                                    lineNumber: 168,
+                                                                    lineNumber: 154,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/Experience.tsx",
-                                                                lineNumber: 167,
+                                                                lineNumber: 153,
                                                                 columnNumber: 23
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/Experience.tsx",
-                                                            lineNumber: 162,
+                                                            lineNumber: 148,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/Experience.tsx",
-                                                    lineNumber: 135,
+                                                    lineNumber: 126,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1253,18 +1246,18 @@ function Experience() {
                                                                     children: "•"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/Experience.tsx",
-                                                                    lineNumber: 197,
+                                                                    lineNumber: 182,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             ]
                                                         }, tag, true, {
                                                             fileName: "[project]/components/Experience.tsx",
-                                                            lineNumber: 194,
+                                                            lineNumber: 179,
                                                             columnNumber: 23
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/Experience.tsx",
-                                                    lineNumber: 174,
+                                                    lineNumber: 159,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].p, {
@@ -1293,48 +1286,48 @@ function Experience() {
                                                     children: experience.description
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/Experience.tsx",
-                                                    lineNumber: 204,
+                                                    lineNumber: 188,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, experience.title, true, {
                                             fileName: "[project]/components/Experience.tsx",
-                                            lineNumber: 115,
+                                            lineNumber: 107,
                                             columnNumber: 17
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/components/Experience.tsx",
-                                    lineNumber: 113,
+                                    lineNumber: 105,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Experience.tsx",
-                            lineNumber: 75,
+                            lineNumber: 70,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "hidden lg:col-span-4 lg:block"
                         }, void 0, false, {
                             fileName: "[project]/components/Experience.tsx",
-                            lineNumber: 231,
+                            lineNumber: 214,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Experience.tsx",
-                    lineNumber: 72,
+                    lineNumber: 69,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/Experience.tsx",
-                lineNumber: 71,
+                lineNumber: 68,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/Experience.tsx",
-        lineNumber: 59,
+        lineNumber: 58,
         columnNumber: 5
     }, this);
 }
@@ -1383,7 +1376,7 @@ function ScrollFlipCard({ top, left, width, height, rotateY }) {
                         WebkitBackfaceVisibility: "hidden"
                     },
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
-                        src: "/avatar-dark.png",
+                        src: "/avatar-dark.webp",
                         alt: "Hero portrait",
                         fill: true,
                         sizes: "(max-width: 768px) 144px, 340px",
@@ -1391,12 +1384,12 @@ function ScrollFlipCard({ top, left, width, height, rotateY }) {
                         priority: true
                     }, void 0, false, {
                         fileName: "[project]/components/FlipCard.tsx",
-                        lineNumber: 54,
+                        lineNumber: 52,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/FlipCard.tsx",
-                    lineNumber: 47,
+                    lineNumber: 45,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1408,39 +1401,38 @@ function ScrollFlipCard({ top, left, width, height, rotateY }) {
                     },
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
-                            src: "/avatar-red.png",
+                            src: "/avatar-red.webp",
                             alt: "Portrait with red lighting",
                             fill: true,
                             sizes: "(max-width: 768px) 144px, 340px",
-                            className: "object-cover",
-                            priority: true
+                            className: "object-cover"
                         }, void 0, false, {
                             fileName: "[project]/components/FlipCard.tsx",
-                            lineNumber: 73,
+                            lineNumber: 70,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"
                         }, void 0, false, {
                             fileName: "[project]/components/FlipCard.tsx",
-                            lineNumber: 82,
+                            lineNumber: 78,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/FlipCard.tsx",
-                    lineNumber: 65,
+                    lineNumber: 62,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/FlipCard.tsx",
-            lineNumber: 37,
+            lineNumber: 36,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/FlipCard.tsx",
-        lineNumber: 23,
+        lineNumber: 22,
         columnNumber: 5
     }, this);
 }
@@ -1454,6 +1446,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/image-component.js [app-ssr] (ecmascript) <export Image as default>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RevealLine$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/RevealLine.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/intro.ts [app-ssr] (ecmascript)");
@@ -1470,6 +1463,8 @@ const POP_SPRING = {
 };
 function Hero() {
     const ready = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useIntroReady"])();
+    const prefersReduced = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useReducedMotion"])();
+    const shown = Boolean(prefersReduced || ready);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         id: "hero",
         className: "relative min-h-screen w-full select-none overflow-hidden bg-[#f4f3f0]",
@@ -1480,13 +1475,13 @@ function Hero() {
                     className: "h-4 w-full sm:h-8"
                 }, void 0, false, {
                     fileName: "[project]/components/Hero.tsx",
-                    lineNumber: 20,
+                    lineNumber: 21,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "relative my-auto flex w-full flex-col items-center justify-center py-8",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                        className: "relative flex flex-col items-center text-center text-[clamp(3.5rem,12vw,174px)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em] text-[#111111]",
+                        className: "font-display relative flex flex-col items-center text-center text-[clamp(3.5rem,12vw,174px)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em] text-[#111111]",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 className: "relative inline-flex items-center justify-center",
@@ -1497,7 +1492,7 @@ function Hero() {
                                             rotate: -45,
                                             opacity: 0
                                         },
-                                        animate: ready ? {
+                                        animate: shown ? {
                                             scale: 1,
                                             rotate: -12,
                                             opacity: 1
@@ -1506,13 +1501,18 @@ function Hero() {
                                             rotate: -45,
                                             opacity: 0
                                         },
-                                        transition: {
+                                        transition: prefersReduced ? {
+                                            duration: 0
+                                        } : {
                                             ...POP_SPRING,
                                             delay: 0.9
                                         },
                                         className: "pointer-events-none absolute -left-12 -top-4 h-12 w-12 drop-shadow-xl sm:-left-16 sm:-top-6 sm:h-16 sm:w-16 md:-left-24 md:-top-10 md:h-24 md:w-24 lg:-left-28 lg:h-28 lg:w-28",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].span, {
-                                            animate: {
+                                            animate: prefersReduced ? {
+                                                y: 0,
+                                                rotate: -12
+                                            } : {
                                                 y: [
                                                     -3,
                                                     3,
@@ -1524,7 +1524,9 @@ function Hero() {
                                                     -12
                                                 ]
                                             },
-                                            transition: {
+                                            transition: prefersReduced ? {
+                                                duration: 0
+                                            } : {
                                                 repeat: Infinity,
                                                 duration: 4,
                                                 ease: "easeInOut"
@@ -1539,30 +1541,30 @@ function Hero() {
                                                 priority: true
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Hero.tsx",
-                                                lineNumber: 44,
+                                                lineNumber: 53,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/components/Hero.tsx",
-                                            lineNumber: 39,
+                                            lineNumber: 40,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/Hero.tsx",
-                                        lineNumber: 29,
+                                        lineNumber: 26,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RevealLine$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                         children: "SOFTWARE"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Hero.tsx",
-                                        lineNumber: 55,
+                                        lineNumber: 64,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Hero.tsx",
-                                lineNumber: 27,
+                                lineNumber: 25,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1573,7 +1575,7 @@ function Hero() {
                                         children: "DEVELOPER"
                                     }, void 0, false, {
                                         fileName: "[project]/components/Hero.tsx",
-                                        lineNumber: 60,
+                                        lineNumber: 68,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].span, {
@@ -1582,7 +1584,7 @@ function Hero() {
                                             rotate: 45,
                                             opacity: 0
                                         },
-                                        animate: ready ? {
+                                        animate: shown ? {
                                             scale: 1,
                                             rotate: 14,
                                             opacity: 1
@@ -1591,13 +1593,18 @@ function Hero() {
                                             rotate: 45,
                                             opacity: 0
                                         },
-                                        transition: {
+                                        transition: prefersReduced ? {
+                                            duration: 0
+                                        } : {
                                             ...POP_SPRING,
                                             delay: 1.2
                                         },
                                         className: "pointer-events-none absolute -bottom-4 -right-10 h-10 w-10 drop-shadow-xl sm:-bottom-6 sm:-right-14 sm:h-14 sm:w-14 md:-bottom-8 md:-right-20 md:h-20 md:w-20 lg:-right-24 lg:h-24 lg:w-24",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].span, {
-                                            animate: {
+                                            animate: prefersReduced ? {
+                                                y: 0,
+                                                rotate: 14
+                                            } : {
                                                 y: [
                                                     3,
                                                     -3,
@@ -1609,7 +1616,9 @@ function Hero() {
                                                     14
                                                 ]
                                             },
-                                            transition: {
+                                            transition: prefersReduced ? {
+                                                duration: 0
+                                            } : {
                                                 repeat: Infinity,
                                                 duration: 3.6,
                                                 ease: "easeInOut"
@@ -1624,29 +1633,29 @@ function Hero() {
                                                 priority: true
                                             }, void 0, false, {
                                                 fileName: "[project]/components/Hero.tsx",
-                                                lineNumber: 78,
+                                                lineNumber: 97,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/components/Hero.tsx",
-                                            lineNumber: 73,
+                                            lineNumber: 84,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/Hero.tsx",
-                                        lineNumber: 63,
+                                        lineNumber: 70,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/Hero.tsx",
-                                lineNumber: 59,
+                                lineNumber: 67,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/Hero.tsx",
-                        lineNumber: 25,
+                        lineNumber: 24,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
@@ -1666,17 +1675,17 @@ function Hero() {
                                     children: "©2026"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Hero.tsx",
-                                    lineNumber: 96,
+                                    lineNumber: 114,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/Hero.tsx",
-                                lineNumber: 95,
+                                lineNumber: 113,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/Hero.tsx",
-                            lineNumber: 94,
+                            lineNumber: 112,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1686,12 +1695,12 @@ function Hero() {
                                 className: "pointer-events-none relative h-48 w-40 rounded-lg opacity-0 sm:h-52 sm:w-44 md:h-56 md:w-48"
                             }, void 0, false, {
                                 fileName: "[project]/components/Hero.tsx",
-                                lineNumber: 107,
+                                lineNumber: 121,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/Hero.tsx",
-                            lineNumber: 106,
+                            lineNumber: 120,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1703,34 +1712,34 @@ function Hero() {
                                     children: "/DEVELOPING SINCE 2023"
                                 }, void 0, false, {
                                     fileName: "[project]/components/Hero.tsx",
-                                    lineNumber: 115,
+                                    lineNumber: 129,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/Hero.tsx",
-                                lineNumber: 114,
+                                lineNumber: 128,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/Hero.tsx",
-                            lineNumber: 113,
+                            lineNumber: 127,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Hero.tsx",
-                    lineNumber: 93,
+                    lineNumber: 111,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/Hero.tsx",
-            lineNumber: 18,
+            lineNumber: 20,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Hero.tsx",
-        lineNumber: 14,
+        lineNumber: 16,
         columnNumber: 5
     }, this);
 }
@@ -1892,7 +1901,7 @@ function LanyardWrapper() {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Lanyard, {
             size: 0.42,
             anchor: "right",
-            frontImage: "/images/id_profile.png",
+            frontImage: "/images/id_profile.webp",
             employeeName: "Subash",
             employeeRole: "App Developer",
             companyName: "TIC Global",
@@ -1930,7 +1939,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$
 ;
 ;
 ;
-const COUNT_DURATION = 2.2; // seconds for 0 -> 100
+const COUNT_DURATION = 2.2;
 const EXIT_EASE = [
     0.76,
     0,
@@ -1943,20 +1952,21 @@ const COUNT_EASE = [
     0.35,
     1
 ];
-// Start the hero reveal while the curtain is still rising, so they overlap.
 const HANDOFF_DELAY_MS = 450;
 function Loader() {
     const [progress, setProgress] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     const [visible, setVisible] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(true);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["setIntroReady"])(false);
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduceMotion) {
-            setProgress(100);
-            setVisible(false);
             (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["setIntroReady"])(true);
-            return;
+            const raf = requestAnimationFrame(()=>{
+                setProgress(100);
+                setVisible(false);
+            });
+            return ()=>cancelAnimationFrame(raf);
         }
+        (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["setIntroReady"])(false);
         let cancelled = false;
         let timer;
         const controls = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$animation$2f$animate$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["animate"])(0, 100, {
@@ -1964,11 +1974,11 @@ function Loader() {
             ease: COUNT_EASE,
             onUpdate: (value)=>setProgress(Math.round(value)),
             onComplete: async ()=>{
-                // Don't reveal until fonts are ready, otherwise the headline reflows.
                 try {
                     await document.fonts.ready;
                 } catch  {
-                /* ignore */ }
+                    void 0;
+                }
                 if (cancelled) return;
                 setVisible(false);
                 timer = window.setTimeout(()=>(0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["setIntroReady"])(true), HANDOFF_DELAY_MS);
@@ -1997,7 +2007,7 @@ function Loader() {
                     children: "Subash — Portfolio ©2026"
                 }, void 0, false, {
                     fileName: "[project]/components/Loader.tsx",
-                    lineNumber: 67,
+                    lineNumber: 66,
                     columnNumber: 11
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2005,18 +2015,18 @@ function Loader() {
                     children: progress
                 }, void 0, false, {
                     fileName: "[project]/components/Loader.tsx",
-                    lineNumber: 70,
+                    lineNumber: 69,
                     columnNumber: 11
                 }, this)
             ]
         }, "loader", true, {
             fileName: "[project]/components/Loader.tsx",
-            lineNumber: 61,
+            lineNumber: 60,
             columnNumber: 9
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Loader.tsx",
-        lineNumber: 59,
+        lineNumber: 58,
         columnNumber: 5
     }, this);
 }
@@ -2139,6 +2149,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/intro.ts [app-ssr] (ecmascript)");
 "use client";
 ;
@@ -2146,6 +2157,8 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$
 ;
 function RevealLine({ children, delay = 0, className = "" }) {
     const ready = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$intro$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useIntroReady"])();
+    const prefersReduced = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useReducedMotion"])();
+    const shown = Boolean(prefersReduced || ready);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
         className: `block overflow-hidden py-[0.08em] -my-[0.08em] ${className}`,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].span, {
@@ -2154,11 +2167,11 @@ function RevealLine({ children, delay = 0, className = "" }) {
                 y: "110%"
             },
             animate: {
-                y: ready ? "0%" : "110%"
+                y: shown ? "0%" : "110%"
             },
             transition: {
-                duration: 1.1,
-                delay,
+                duration: prefersReduced ? 0 : 1.1,
+                delay: prefersReduced ? 0 : delay,
                 ease: [
                     0.16,
                     1,
@@ -2705,7 +2718,7 @@ const TESTIMONIALS = [
         quote: "Templyo completely changed how I approach building sites. Everything feels intentional and beautifully structured.",
         name: "Yakoub Kashmiri",
         title: "Marketing Director",
-        frontImage: "/images/card_cover2.png",
+        frontImage: "/images/card_cover2.webp",
         backImage: "/images/testimonial-yakoub-back.jpg",
         frontContent: {
             heading: "Strategy",
@@ -2724,7 +2737,7 @@ const TESTIMONIALS = [
         quote: "Everything feels intentional, from the layout to the smallest interactions.",
         name: "Daniel K.",
         title: "Indie Maker",
-        frontImage: "/images/card_cover2.png",
+        frontImage: "/images/card_cover2.webp",
         backImage: "/images/testimonial-daniel-back.jpg",
         frontContent: {
             heading: "Design",
@@ -2743,7 +2756,7 @@ const TESTIMONIALS = [
         quote: "I was able to launch my landing page in a day, and it still looks fully custom.",
         name: "Mark M.",
         title: "Startup Founder",
-        frontImage: "/images/card_cover2.png",
+        frontImage: "/images/card_cover2.webp",
         backImage: "/images/testimonial-mark-back.jpg",
         frontContent: {
             heading: "Development",
@@ -2762,7 +2775,7 @@ const TESTIMONIALS = [
         quote: "Clean structure, smooth animations, and super easy to customize.",
         name: "Omar H.",
         title: "Frontend Developer",
-        frontImage: "/images/card_cover2.png",
+        frontImage: "/images/card_cover2.webp",
         backImage: "/images/testimonial-omar-back.jpg",
         frontContent: {
             heading: "Experience",
@@ -2830,7 +2843,7 @@ function TestimonialCard({ item, progress, width = "100%" }) {
                             className: "object-cover"
                         }, void 0, false, {
                             fileName: "[project]/components/Testimonials.tsx",
-                            lineNumber: 178,
+                            lineNumber: 173,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2841,7 +2854,7 @@ function TestimonialCard({ item, progress, width = "100%" }) {
                                     children: item.name
                                 }, void 0, false, {
                                     fileName: "[project]/components/Testimonials.tsx",
-                                    lineNumber: 187,
+                                    lineNumber: 182,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2849,19 +2862,19 @@ function TestimonialCard({ item, progress, width = "100%" }) {
                                     children: item.title
                                 }, void 0, false, {
                                     fileName: "[project]/components/Testimonials.tsx",
-                                    lineNumber: 191,
+                                    lineNumber: 186,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/Testimonials.tsx",
-                            lineNumber: 186,
+                            lineNumber: 181,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 171,
+                    lineNumber: 166,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2879,36 +2892,29 @@ function TestimonialCard({ item, progress, width = "100%" }) {
                         className: "object-cover"
                     }, void 0, false, {
                         fileName: "[project]/components/Testimonials.tsx",
-                        lineNumber: 206,
+                        lineNumber: 200,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 198,
+                    lineNumber: 192,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/Testimonials.tsx",
-            lineNumber: 152,
+            lineNumber: 148,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Testimonials.tsx",
-        lineNumber: 144,
+        lineNumber: 140,
         columnNumber: 5
     }, this);
 }
 function DesktopAnimatedCard({ item, index, progress, cardWidth, gap }) {
-    // Visual order:
-    // Yakoub = left
-    // Daniel = center-left
-    // Mark = center-right
-    // Omar = right and initially on top.
     const visualIndex = 3 - index;
     const finalX = (visualIndex - 1.5) * (cardWidth + gap);
-    // Corrected rotation directions.
-    // Cards rotate outward from the stack.
     const fanRotation = [
         -16,
         -7,
@@ -2921,7 +2927,6 @@ function DesktopAnimatedCard({ item, index, progress, cardWidth, gap }) {
         2,
         5
     ];
-    // Omar settles first, Yakoub last.
     const movementFinish = [
         0.64,
         0.59,
@@ -2929,9 +2934,6 @@ function DesktopAnimatedCard({ item, index, progress, cardWidth, gap }) {
         0.49
     ];
     const finish = movementFinish[index];
-    // --------------------------------
-    // HORIZONTAL MOVEMENT
-    // --------------------------------
     const x = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$transform$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useTransform"])(progress, [
         0,
         0.06,
@@ -2945,9 +2947,6 @@ function DesktopAnimatedCard({ item, index, progress, cardWidth, gap }) {
         finalX * 0.85,
         finalX
     ]);
-    // --------------------------------
-    // CARD ROTATION
-    // --------------------------------
     const rotate = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$transform$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useTransform"])(progress, [
         0,
         0.07,
@@ -2963,11 +2962,6 @@ function DesktopAnimatedCard({ item, index, progress, cardWidth, gap }) {
         fanRotation[visualIndex] * 0.2,
         0
     ]);
-    // --------------------------------
-    // FLIP ANIMATION
-    // --------------------------------
-    // All start together while travelling.
-    // Rightmost card completes first.
     const flipStart = 0.01;
     const flipFinish = [
         0.99,
@@ -2984,17 +2978,11 @@ function DesktopAnimatedCard({ item, index, progress, cardWidth, gap }) {
     ], {
         clamp: true
     });
-    // --------------------------------
-    // FLOATING ANIMATION
-    // --------------------------------
     const time = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$time$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useTime"])();
     const floatY = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$transform$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useTransform"])(time, (latest)=>{
         const scroll = progress.get();
-        // Absolutely no floating in initial stack.
         if (scroll <= 0.14) return 0;
-        // Gradually activate floating.
         const activation = Math.max(0, Math.min(1, (scroll - 0.14) / 0.38));
-        // More noticeable movement after spreading.
         const amplitude = activation * 14;
         return Math.sin(latest / 650 + visualIndex * 0.8) * amplitude;
     });
@@ -3039,16 +3027,15 @@ function DesktopAnimatedCard({ item, index, progress, cardWidth, gap }) {
                                 alt: `${item.name} testimonial`,
                                 fill: true,
                                 sizes: "(max-width: 1280px) 24vw, 300px",
-                                className: "object-cover",
-                                priority: visualIndex === 3
+                                className: "object-cover"
                             }, void 0, false, {
                                 fileName: "[project]/components/Testimonials.tsx",
-                                lineNumber: 382,
+                                lineNumber: 342,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/Testimonials.tsx",
-                            lineNumber: 375,
+                            lineNumber: 335,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3065,39 +3052,36 @@ function DesktopAnimatedCard({ item, index, progress, cardWidth, gap }) {
                                 accentColor: item.frontContent.accentColor
                             }, void 0, false, {
                                 fileName: "[project]/components/Testimonials.tsx",
-                                lineNumber: 411,
+                                lineNumber: 359,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/Testimonials.tsx",
-                            lineNumber: 403,
+                            lineNumber: 351,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 367,
+                    lineNumber: 328,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/Testimonials.tsx",
-                lineNumber: 362,
+                lineNumber: 324,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/Testimonials.tsx",
-            lineNumber: 357,
+            lineNumber: 320,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Testimonials.tsx",
-        lineNumber: 343,
+        lineNumber: 306,
         columnNumber: 5
     }, this);
 }
-// --------------------------------------------------
-// DESKTOP: STACK -> SPREAD -> ALL CARDS FLIP
-// --------------------------------------------------
 function DesktopTestimonials({ viewportWidth }) {
     const sectionRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
     const { scrollYProgress } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$scroll$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useScroll"])({
@@ -3121,11 +3105,8 @@ function DesktopTestimonials({ viewportWidth }) {
         1,
         0
     ]);
-    // Container width.
     const containerWidth = Math.min(viewportWidth - 128, 1440);
-    // Desktop card gap.
     const gap = 32;
-    // Calculate card width to fit all four cards.
     const cardWidth = Math.min(310, (containerWidth - gap * 3) / 4);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         ref: sectionRef,
@@ -3144,12 +3125,12 @@ function DesktopTestimonials({ viewportWidth }) {
                         children: "Testimonials"
                     }, void 0, false, {
                         fileName: "[project]/components/Testimonials.tsx",
-                        lineNumber: 482,
+                        lineNumber: 422,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 478,
+                    lineNumber: 418,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3164,34 +3145,31 @@ function DesktopTestimonials({ viewportWidth }) {
                                 gap: gap
                             }, item.name, false, {
                                 fileName: "[project]/components/Testimonials.tsx",
-                                lineNumber: 492,
+                                lineNumber: 431,
                                 columnNumber: 15
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/components/Testimonials.tsx",
-                        lineNumber: 489,
+                        lineNumber: 428,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 488,
+                    lineNumber: 427,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/Testimonials.tsx",
-            lineNumber: 475,
+            lineNumber: 416,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Testimonials.tsx",
-        lineNumber: 470,
+        lineNumber: 411,
         columnNumber: 5
     }, this);
 }
-// --------------------------------------------------
-// TABLET: 2x2 GRID, FIRST PAIR THEN SECOND PAIR FLIPS
-// --------------------------------------------------
 function TabletRow({ items }) {
     const rowRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
     const { scrollYProgress } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$scroll$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useScroll"])({
@@ -3214,12 +3192,12 @@ function TabletRow({ items }) {
                 width: "100%"
             }, item.name, false, {
                 fileName: "[project]/components/Testimonials.tsx",
-                lineNumber: 537,
+                lineNumber: 472,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/components/Testimonials.tsx",
-        lineNumber: 532,
+        lineNumber: 467,
         columnNumber: 5
     }, this);
 }
@@ -3235,7 +3213,7 @@ function TabletTestimonials() {
                     children: "Testimonials"
                 }, void 0, false, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 556,
+                    lineNumber: 491,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3245,37 +3223,34 @@ function TabletTestimonials() {
                             items: TESTIMONIALS.slice(0, 2)
                         }, void 0, false, {
                             fileName: "[project]/components/Testimonials.tsx",
-                            lineNumber: 562,
+                            lineNumber: 496,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TabletRow, {
                             items: TESTIMONIALS.slice(2, 4)
                         }, void 0, false, {
                             fileName: "[project]/components/Testimonials.tsx",
-                            lineNumber: 565,
+                            lineNumber: 498,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 560,
+                    lineNumber: 495,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/Testimonials.tsx",
-            lineNumber: 554,
+            lineNumber: 489,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Testimonials.tsx",
-        lineNumber: 550,
+        lineNumber: 485,
         columnNumber: 5
     }, this);
 }
-// --------------------------------------------------
-// MOBILE: SINGLE COLUMN, EACH CARD FLIPS INDIVIDUALLY
-// --------------------------------------------------
 function MobileCard({ item }) {
     const cardRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
     const { scrollYProgress } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$value$2f$use$2d$scroll$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useScroll"])({
@@ -3298,12 +3273,12 @@ function MobileCard({ item }) {
             width: "100%"
         }, void 0, false, {
             fileName: "[project]/components/Testimonials.tsx",
-            lineNumber: 599,
+            lineNumber: 528,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Testimonials.tsx",
-        lineNumber: 595,
+        lineNumber: 524,
         columnNumber: 5
     }, this);
 }
@@ -3319,7 +3294,7 @@ function MobileTestimonials() {
                     children: "Testimonials"
                 }, void 0, false, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 616,
+                    lineNumber: 545,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3328,23 +3303,23 @@ function MobileTestimonials() {
                             item: item
                         }, item.name, false, {
                             fileName: "[project]/components/Testimonials.tsx",
-                            lineNumber: 622,
+                            lineNumber: 551,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/components/Testimonials.tsx",
-                    lineNumber: 620,
+                    lineNumber: 549,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/Testimonials.tsx",
-            lineNumber: 614,
+            lineNumber: 543,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/Testimonials.tsx",
-        lineNumber: 610,
+        lineNumber: 539,
         columnNumber: 5
     }, this);
 }
@@ -3360,28 +3335,25 @@ function Testimonials() {
             window.removeEventListener("resize", updateWidth);
         };
     }, []);
-    // DESKTOP: 1024px and above
     if (screenWidth >= 1024) {
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(DesktopTestimonials, {
             viewportWidth: screenWidth
         }, void 0, false, {
             fileName: "[project]/components/Testimonials.tsx",
-            lineNumber: 658,
+            lineNumber: 582,
             columnNumber: 7
         }, this);
     }
-    // TABLET: 768px - 1023px
     if (screenWidth >= 768) {
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(TabletTestimonials, {}, void 0, false, {
             fileName: "[project]/components/Testimonials.tsx",
-            lineNumber: 666,
+            lineNumber: 589,
             columnNumber: 12
         }, this);
     }
-    // MOBILE: below 768px
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(MobileTestimonials, {}, void 0, false, {
         fileName: "[project]/components/Testimonials.tsx",
-        lineNumber: 670,
+        lineNumber: 592,
         columnNumber: 10
     }, this);
 }

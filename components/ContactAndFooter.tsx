@@ -3,10 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import {
-  Twitter,
   Instagram,
   Linkedin,
-  Youtube,
   Send,
   CheckCircle2,
   Github,
@@ -16,28 +14,23 @@ const QUICK_LINKS = [
   { label: "Home", href: "#hero" },
   { label: "About Me", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Works", href: "#works" },
+  { label: "Works", href: "#activity" },
   { label: "Contact", href: "#contact" },
 ];
 
 const PHRASE_WORDS = ["Let's", "work", "together!"];
 
 export default function ContactAndFooter() {
-  // Pinned Stage Scroll Progress
   const pinnedTrackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: pinnedTrackRef,
     offset: ["start start", "end end"],
   });
 
-  // Active fill bar scales from 0% to 100%
   const lineWidth = useTransform(scrollYProgress, [0, 0.88], ["0%", "100%"]);
-
-  // Slight fade & scale down as pinned stage releases into form
   const pinnedStageOpacity = useTransform(scrollYProgress, [0.88, 1], [1, 0.85]);
   const pinnedStageScale = useTransform(scrollYProgress, [0.88, 1], [1, 0.98]);
 
-  // Perpetual 2-second loop for kinetic ticker animation
   const [activeCycle, setActiveCycle] = useState(0);
 
   useEffect(() => {
@@ -47,7 +40,6 @@ export default function ContactAndFooter() {
     return () => clearInterval(interval);
   }, []);
 
-  // Form State
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -73,9 +65,6 @@ export default function ContactAndFooter() {
 
   return (
     <div id="contact" className="relative w-full">
-      {/* =========================================================================
-          STAGE 1: PINNED INTERACTIVE HERO STAGE WITH KINETIC TYPOGRAPHY & UNDERSCORE
-         ========================================================================= */}
       <div ref={pinnedTrackRef} className="relative h-[240vh] w-full bg-[#f4f3f0]">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden bg-[#f4f3f0] px-6 select-none">
           <motion.div
@@ -86,7 +75,6 @@ export default function ContactAndFooter() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center justify-center text-center max-w-5xl mx-auto"
           >
-            {/* Tag / Eyebrow */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -100,11 +88,8 @@ export default function ContactAndFooter() {
               </span>
             </motion.div>
 
-            {/* Giant Kinetic Display Headline: "Let's work together!" */}
-            <h2 className="font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[#111111] text-center uppercase select-none leading-none flex flex-wrap justify-center gap-x-4 md:gap-x-6 gap-y-2">
+            <h2 className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[#111111] text-center uppercase select-none leading-none flex flex-wrap justify-center gap-x-4 md:gap-x-6 gap-y-2">
               {PHRASE_WORDS.map((word, wordIndex) => {
-                // Determine whether this word should execute its slide-up flip
-                // Stagger each word slightly (wordIndex * 120ms) inside every 2s cycle
                 return (
                   <span
                     key={word}
@@ -131,18 +116,14 @@ export default function ContactAndFooter() {
               })}
             </h2>
 
-            {/* Scroll-Driven Underscore Progress Bar */}
             <div className="mt-8 md:mt-10 flex flex-col items-center">
-              {/* Outer Inactive Track */}
               <div className="h-[3px] md:h-[4px] w-48 sm:w-64 md:w-80 rounded-full bg-black/10 overflow-hidden relative">
-                {/* Active Fill Bar bound to scrollYProgress */}
                 <motion.div
                   style={{ width: lineWidth }}
                   className="h-full bg-[#111111] rounded-full will-change-transform"
                 />
               </div>
 
-              {/* Subtitle helper */}
               <p className="mt-4 font-mono text-[11px] md:text-xs text-neutral-500 uppercase tracking-widest">
                 Scroll to Connect
               </p>
@@ -151,13 +132,9 @@ export default function ContactAndFooter() {
         </div>
       </div>
 
-      {/* =========================================================================
-          STAGE 2: CONTACT FORM SECTION (SMOOTH TRANSITION BELOW PINNED STAGE)
-         ========================================================================= */}
       <section className="relative w-full py-24 md:py-36 px-6 md:px-12 lg:px-16 border-t border-neutral-300/60 bg-[#f4f3f0]">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column: Big Headline & Info */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -175,7 +152,6 @@ export default function ContactAndFooter() {
                 </p>
               </div>
 
-              {/* Social Icon Pills */}
               <div className="pt-8 flex items-center gap-3">
                 <a
                   href="https://github.com/subashcp18"
@@ -207,7 +183,6 @@ export default function ContactAndFooter() {
               </div>
             </motion.div>
 
-            {/* Right Column: Dark Form Card */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -244,7 +219,6 @@ export default function ContactAndFooter() {
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="flex flex-col space-y-5">
-                    {/* Name */}
                     <div className="flex flex-col space-y-2">
                       <label
                         htmlFor="name"
@@ -265,7 +239,6 @@ export default function ContactAndFooter() {
                       />
                     </div>
 
-                    {/* Email */}
                     <div className="flex flex-col space-y-2">
                       <label
                         htmlFor="email"
@@ -286,7 +259,6 @@ export default function ContactAndFooter() {
                       />
                     </div>
 
-                    {/* Your Project */}
                     <div className="flex flex-col space-y-2">
                       <label
                         htmlFor="project"
@@ -306,7 +278,6 @@ export default function ContactAndFooter() {
                       />
                     </div>
 
-                    {/* Submit Button */}
                     <button
                       type="submit"
                       disabled={loading}
@@ -329,20 +300,15 @@ export default function ContactAndFooter() {
         </div>
       </section>
 
-      {/* =========================================================================
-          STAGE 3: FULL-WIDTH DARK BLEED FOOTER STRIP
-         ========================================================================= */}
       <footer className="w-full bg-[#0c0c0c] text-white py-16 md:py-20 px-6 md:px-12 lg:px-16 border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
-            {/* Left Headline */}
             <div className="lg:col-span-5">
               <h4 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.1] max-w-sm">
                 Scaling Start-ups for Growth.
               </h4>
             </div>
 
-            {/* Center Quick Links */}
             <div className="lg:col-span-4 flex flex-col">
               <span className="font-mono text-xs uppercase tracking-wider text-neutral-400 mb-4">
                 /Quick links
@@ -360,7 +326,6 @@ export default function ContactAndFooter() {
               </div>
             </div>
 
-            {/* Right Contact Info */}
             <div className="lg:col-span-3 flex flex-col">
               <span className="font-mono text-xs uppercase tracking-wider text-neutral-400 mb-4">
                 /Contact
@@ -377,34 +342,10 @@ export default function ContactAndFooter() {
             </div>
           </div>
 
-          {/* Bottom Copyright */}
           <div className="mt-16 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
             <div>
               <span>© {new Date().getFullYear()} Subash. All rights reserved.</span>
             </div>
-
-            {/* <div className="flex items-center gap-3">
-              <a
-                href="https://framer.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-neutral-400 hover:text-white transition-colors"
-              >
-                Use for Free
-              </a>
-              <a
-                href="https://templyo.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-neutral-400 hover:text-white transition-colors"
-              >
-                More Templates
-              </a>
-              <span className="px-3 py-1 rounded-md bg-white/[0.06] text-neutral-400 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-blue-500" />
-                Made in Framer
-              </span>
-            </div> */}
           </div>
         </div>
       </footer>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -10,11 +9,8 @@ export default function About() {
       id="about"
       className="relative w-full min-h-screen flex items-end pt-40 pb-12 md:pt-48 md:pb-16 px-6 md:px-12 lg:px-16 bg-[#f4f3f0]"
     >
-      {/* Full-width 12-column grid */}
       <div className="w-full mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 items-stretch">
-
-          {/* Left: 3 columns, starting at column 2 */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -27,11 +23,10 @@ export default function About() {
             </h2>
 
             <p className="text-neutral-900 text-base md:text-lg leading-relaxed max-w-sm font-bold">
-              I'm Subash, a software developer based in India, passionate about building meaningful digital experiences and turning ideas into reality.
+              I&apos;m Subash, a software developer based in India, passionate about building meaningful digital experiences and turning ideas into reality.
             </p>
           </motion.div>
 
-          {/* Center: 4 columns */}
           <div className="lg:col-span-4 flex justify-center items-center">
             <div
               id="about-card-destination"
@@ -45,7 +40,6 @@ export default function About() {
             />
           </div>
 
-          {/* Right: 3 columns */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -55,11 +49,11 @@ export default function About() {
           >
             <div className="space-y-4 text-neutral-800 text-[18px] font-normal tracking-[-0.702px] leading-[25.2px]">
               <p>
-                I'm a software developer and freelancer who enjoys building intuitive applications and solving real-world problems. My work revolves around creating clean interfaces, smooth user experiences, and well-structured solutions.
+                I&apos;m a software developer and freelancer who enjoys building intuitive applications and solving real-world problems. My work revolves around creating clean interfaces, smooth user experiences, and well-structured solutions.
               </p>
 
               <p>
-                My journey spans mobile and web development, freelance projects, and exploring the world of IoT. I enjoy experimenting with hardware, connecting devices, and bringing ideas to life through technology. I'm always curious to learn, explore new possibilities, and build things that make a difference.
+                My journey spans mobile and web development, freelance projects, and exploring the world of IoT. I enjoy experimenting with hardware, connecting devices, and bringing ideas to life through technology. I&apos;m always curious to learn, explore new possibilities, and build things that make a difference.
               </p>
             </div>
 
@@ -73,7 +67,6 @@ export default function About() {
               </a>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

@@ -515,18 +515,6 @@ html {
   }
 }
 
-.sr-only {
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  position: absolute;
-  overflow: hidden;
-}
-
 .pointer-events-none {
   pointer-events: none;
 }
@@ -1369,10 +1357,6 @@ html {
   border-color: #d4d4d466;
 }
 
-.border-neutral-300\/50 {
-  border-color: #d4d4d480;
-}
-
 .border-neutral-300\/60 {
   border-color: #d4d4d499;
 }
@@ -1389,10 +1373,6 @@ html {
 .border-neutral-900 {
   --tw-border-opacity: 1;
   border-color: rgb(23 23 23 / var(--tw-border-opacity, 1));
-}
-
-.border-transparent {
-  border-color: #0000;
 }
 
 .border-white\/10 {
@@ -1464,10 +1444,6 @@ html {
 
 .bg-black\/10 {
   background-color: #0000001a;
-}
-
-.bg-black\/5 {
-  background-color: #0000000d;
 }
 
 .bg-blue-500 {
@@ -2446,11 +2422,6 @@ html.lenis, html.lenis body {
   border-color: rgb(0 0 0 / var(--tw-border-opacity, 1));
 }
 
-.group:hover .group-hover\:border-neutral-300 {
-  --tw-border-opacity: 1;
-  border-color: rgb(212 212 212 / var(--tw-border-opacity, 1));
-}
-
 .group:hover .group-hover\:bg-white {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
@@ -2544,10 +2515,6 @@ html.lenis, html.lenis body {
 
   .sm\:flex-row {
     flex-direction: row;
-  }
-
-  .sm\:items-end {
-    align-items: flex-end;
   }
 
   .sm\:items-center {
@@ -2705,10 +2672,6 @@ html.lenis, html.lenis body {
     align-items: baseline;
   }
 
-  .md\:gap-10 {
-    gap: 2.5rem;
-  }
-
   .md\:gap-6 {
     gap: 1.5rem;
   }
@@ -2811,11 +2774,6 @@ html.lenis, html.lenis body {
 
   .md\:pt-48 {
     padding-top: 12rem;
-  }
-
-  .md\:text-2xl {
-    font-size: 1.5rem;
-    line-height: 2rem;
   }
 
   .md\:text-3xl {

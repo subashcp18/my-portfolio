@@ -1,6 +1,9 @@
-/** @type {import('next').NextConfig} */
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
 const nextConfig = {
   reactStrictMode: true,
+  outputFileTracingRoot: dirname(fileURLToPath(import.meta.url)),
   images: {
     remotePatterns: [
       {

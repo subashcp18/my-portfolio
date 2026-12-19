@@ -4,10 +4,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, animate, motion } from "framer-motion";
 import { setIntroReady } from "@/lib/intro";
 
-const COUNT_DURATION = 2.2; // seconds for 0 -> 100
+const COUNT_DURATION = 2.2;
 const EXIT_EASE = [0.76, 0, 0.24, 1] as const;
 const COUNT_EASE = [0.65, 0, 0.35, 1] as const;
-// Start the hero reveal while the curtain is still rising, so they overlap.
 const HANDOFF_DELAY_MS = 450;
 
 export default function Loader() {
@@ -15,19 +14,20 @@ export default function Loader() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    setIntroReady(false);
-
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (reduceMotion) {
-      setProgress(100);
-      setVisible(false);
       setIntroReady(true);
-      return;
+      const raf = requestAnimationFrame(() => {
+        setProgress(100);
+        setVisible(false);
+      });
+      return () => cancelAnimationFrame(raf);
     }
 
+    setIntroReady(false);
     let cancelled = false;
     let timer: number | undefined;
 
@@ -36,11 +36,10 @@ export default function Loader() {
       ease: COUNT_EASE,
       onUpdate: (value) => setProgress(Math.round(value)),
       onComplete: async () => {
-        // Don't reveal until fonts are ready, otherwise the headline reflows.
         try {
           await document.fonts.ready;
         } catch {
-          /* ignore */
+          void 0;
         }
         if (cancelled) return;
         setVisible(false);

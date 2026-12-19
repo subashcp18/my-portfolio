@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -60,21 +59,15 @@ export default function Experience() {
       id="services"
       className="relative isolate min-h-screen w-full overflow-hidden border-t border-neutral-300/60 px-6 py-24 md:px-12 md:py-36 lg:px-16"
     >
-      {/* 3D INTERACTION LAYER */}
       <div className="pointer-events-none absolute inset-0 z-10">
         <div className="pointer-events-auto absolute inset-0">
           <LanyardWrapper />
         </div>
       </div>
 
-      {/* EXPERIENCE CONTENT */}
       <div className="relative z-0 mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-
-          {/* LEFT CONTENT */}
           <div className="lg:col-span-8">
-
-            {/* SECTION HEADING */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -109,9 +102,8 @@ export default function Experience() {
               </motion.p>
             </motion.div>
 
-            {/* EXPERIENCE LIST */}
             <div className="flex flex-col">
-              {EXPERIENCES.map((experience, index) => (
+              {EXPERIENCES.map((experience) => (
                 <motion.div
                   key={experience.title}
                   initial="hidden"
@@ -131,12 +123,8 @@ export default function Experience() {
                   }}
                   className="group relative cursor-pointer border-b border-neutral-300 py-8 md:py-10"
                 >
-                  {/* TITLE ROW */}
                   <div className="flex flex-col justify-between gap-4 transition-transform duration-500 ease-out group-hover:translate-x-2 md:flex-row md:items-baseline">
-
                     <div className="flex items-baseline gap-4 md:gap-6">
-
-                      {/* NUMBER */}
                       <motion.span
                         variants={textReveal}
                         transition={smoothTransition}
@@ -145,7 +133,6 @@ export default function Experience() {
                         {experience.number}
                       </motion.span>
 
-                      {/* COMPANY NAME */}
                       <motion.h3
                         variants={textReveal}
                         transition={{
@@ -158,7 +145,6 @@ export default function Experience() {
                       </motion.h3>
                     </div>
 
-                    {/* ARROW */}
                     <motion.div
                       variants={textReveal}
                       transition={smoothTransition}
@@ -170,7 +156,6 @@ export default function Experience() {
                     </motion.div>
                   </div>
 
-                  {/* TAGS */}
                   <motion.div
                     variants={{
                       hidden: {
@@ -200,7 +185,6 @@ export default function Experience() {
                     ))}
                   </motion.div>
 
-                  {/* DESCRIPTION */}
                   <motion.p
                     variants={{
                       hidden: {
@@ -227,9 +211,7 @@ export default function Experience() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN */}
           <div className="hidden lg:col-span-4 lg:block" />
-
         </div>
       </div>
     </section>

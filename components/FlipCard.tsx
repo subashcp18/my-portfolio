@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion, MotionValue } from "framer-motion";
@@ -43,7 +42,6 @@ export default function ScrollFlipCard({
         }}
         className="relative"
       >
-        {/* FRONT: HERO IMAGE */}
         <div
           className="absolute inset-0 overflow-hidden rounded-xl shadow-2xl bg-[#161616]"
           style={{
@@ -52,7 +50,7 @@ export default function ScrollFlipCard({
           }}
         >
           <Image
-            src="/avatar-dark.png"
+            src="/avatar-dark.webp"
             alt="Hero portrait"
             fill
             sizes="(max-width: 768px) 144px, 340px"
@@ -61,7 +59,6 @@ export default function ScrollFlipCard({
           />
         </div>
 
-        {/* BACK: ABOUT IMAGE */}
         <div
           className="absolute inset-0 overflow-hidden rounded-xl shadow-2xl bg-[#161616]"
           style={{
@@ -71,12 +68,11 @@ export default function ScrollFlipCard({
           }}
         >
           <Image
-            src="/avatar-red.png"
+            src="/avatar-red.webp"
             alt="Portrait with red lighting"
             fill
             sizes="(max-width: 768px) 144px, 340px"
             className="object-cover"
-            priority
           />
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />

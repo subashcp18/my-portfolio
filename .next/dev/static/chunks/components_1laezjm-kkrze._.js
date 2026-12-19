@@ -243,11 +243,6 @@ const CARD_SIZES = {
         1.6
     ]
 };
-const ANCHORS = {
-    left: 0.27,
-    center: 0.5,
-    right: 0.73
-};
 const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;
@@ -1001,37 +996,37 @@ const Lanyard = ({ frontImage, backImage, employeeName = 'Subash', employeeRole 
     const containerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const settingsRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const applyRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
-    settingsRef.current = {
-        frontImage,
-        backImage,
-        employeeName,
-        employeeRole,
-        companyName,
-        employeeId,
-        portfolioUrl,
-        email,
-        department,
-        imageFit: imageFit === 'contain' ? 'contain' : 'cover',
-        cardColor,
-        orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
-        finish,
-        cornerRadius,
-        size,
-        anchor,
-        strapLength,
-        strapImage,
-        strapColor,
-        strapWidth,
-        metal,
-        gravity,
-        damping,
-        elasticity,
-        breeze,
-        interactive,
-        intro
-    };
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "Lanyard.useEffect": ()=>{
+            settingsRef.current = {
+                frontImage,
+                backImage,
+                employeeName,
+                employeeRole,
+                companyName,
+                employeeId,
+                portfolioUrl,
+                email,
+                department,
+                imageFit: imageFit === 'contain' ? 'contain' : 'cover',
+                cardColor,
+                orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
+                finish,
+                cornerRadius,
+                size,
+                anchor,
+                strapLength,
+                strapImage,
+                strapColor,
+                strapWidth,
+                metal,
+                gravity,
+                damping,
+                elasticity,
+                breeze,
+                interactive,
+                intro
+            };
             applyRef.current?.();
         }
     }["Lanyard.useEffect"]);
@@ -1055,6 +1050,7 @@ const Lanyard = ({ frontImage, backImage, employeeName = 'Subash', employeeRole 
             renderer.toneMappingExposure = 1;
             const canvas = renderer.domElement;
             canvas.className = 'block w-full h-full';
+            canvas.style.touchAction = 'pan-y';
             canvas.setAttribute('aria-hidden', 'true');
             container.appendChild(canvas);
             const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -1201,7 +1197,6 @@ const Lanyard = ({ frontImage, backImage, employeeName = 'Subash', employeeRole 
                         frontTexture.dispose();
                         backTexture.dispose();
                     }
-                    // Build the QR matrix locally so the back face can draw custom dotted modules.
                     let qrCode = null;
                     try {
                         qrCode = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$qrcode$2f$lib$2f$browser$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].create(s.portfolioUrl, {
@@ -1236,10 +1231,7 @@ const Lanyard = ({ frontImage, backImage, employeeName = 'Subash', employeeRole 
                 "Lanyard.useEffect.frameView": ()=>{
                     const s = settingsRef.current;
                     const aspect = view.width / view.height;
-                    // Fit the card to the full interaction canvas,
-                    // while keeping room for the hanging strap.
-                    let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
-                    const minimumWidth = layout.width / 0.45;
+                    const viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
                     const viewWidth = viewHeight * aspect;
                     camera.aspect = aspect;
                     camera.position.set(0, 0, viewHeight / 2 / Math.tan(FOV * Math.PI / 360));
@@ -1342,7 +1334,7 @@ const Lanyard = ({ frontImage, backImage, employeeName = 'Subash', employeeRole 
                         clampMesh.geometry.dispose();
                         clampMesh.geometry = buildClampGeometry(strapScale);
                     }
-                    canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
+                    canvas.style.touchAction = 'pan-y';
                     applied = {
                         layoutKey,
                         framingKey,
@@ -1690,7 +1682,7 @@ const Lanyard = ({ frontImage, backImage, employeeName = 'Subash', employeeRole 
         style: style
     }, void 0, false, {
         fileName: "[project]/components/Lanyard.tsx",
-        lineNumber: 1534,
+        lineNumber: 1529,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

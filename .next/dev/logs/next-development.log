@@ -1,10 +1,4 @@
-{"timestamp":"00:00:00.935","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:06.267","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:06.381","source":"Browser","level":"WARN","message":"Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly."}
-{"timestamp":"00:00:06.400","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mPlease ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.\\u001b[39m\" \"\\u001b[2m(<anonymous>)\\u001b[22m\""}
-{"timestamp":"00:00:46.332","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:46.404","source":"Browser","level":"WARN","message":"Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly."}
-{"timestamp":"00:00:46.405","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mPlease ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.\\u001b[39m\" \"\\u001b[2m(<anonymous>)\\u001b[22m\""}
-{"timestamp":"00:18:50.334","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:18:50.425","source":"Browser","level":"WARN","message":"Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly."}
-{"timestamp":"00:18:50.427","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mPlease ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.\\u001b[39m\" \"\\u001b[2m(<anonymous>)\\u001b[22m\""}
+{"timestamp":"00:00:00.731","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:04.032","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:04.143","source":"Browser","level":"WARN","message":"Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly."}
+{"timestamp":"00:00:04.206","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mPlease ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.\\u001b[39m\" \"\\u001b[2m(<anonymous>)\\u001b[22m\""}

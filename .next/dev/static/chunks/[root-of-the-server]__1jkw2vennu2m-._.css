@@ -663,8 +663,8 @@ html {
   z-index: 50;
 }
 
-.z-\[100000\] {
-  z-index: 100000;
+.z-\[100\] {
+  z-index: 100;
 }
 
 .z-\[99999\] {
@@ -879,8 +879,16 @@ html {
   height: 150vh;
 }
 
+.h-\[1em\] {
+  height: 1em;
+}
+
 .h-\[240vh\] {
   height: 240vh;
+}
+
+.h-\[2px\] {
+  height: 2px;
 }
 
 .h-\[350vh\] {
@@ -979,6 +987,10 @@ html {
   width: 2rem;
 }
 
+.w-\[0\.62em\] {
+  width: .62em;
+}
+
 .w-\[45px\] {
   width: 45px;
 }
@@ -1057,6 +1069,10 @@ html {
 
 .shrink-0 {
   flex-shrink: 0;
+}
+
+.origin-left {
+  transform-origin: 0;
 }
 
 .-translate-y-1\/2 {
@@ -1418,6 +1434,11 @@ html {
   background-color: rgb(12 12 12 / var(--tw-bg-opacity, 1));
 }
 
+.bg-\[\#0f0f0f\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 15 15 / var(--tw-bg-opacity, 1));
+}
+
 .bg-\[\#111111\] {
   --tw-bg-opacity: 1;
   background-color: rgb(17 17 17 / var(--tw-bg-opacity, 1));
@@ -1461,6 +1482,10 @@ html {
 .bg-\[\#f8f7f4\] {
   --tw-bg-opacity: 1;
   background-color: rgb(248 247 244 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[rgba\(244\,243\,240\,0\.15\)\] {
+  background-color: #f4f3f026;
 }
 
 .bg-black {
@@ -1816,6 +1841,10 @@ html {
   font-size: 11px;
 }
 
+.text-\[12px\] {
+  font-size: 12px;
+}
+
 .text-\[15px\] {
   font-size: 15px;
 }
@@ -1848,8 +1877,8 @@ html {
   font-size: clamp(3.5rem, 12vw, 174px);
 }
 
-.text-\[clamp\(5rem\,22vw\,22rem\)\] {
-  font-size: clamp(5rem, 22vw, 22rem);
+.text-\[clamp\(7rem\,26vw\,22rem\)\] {
+  font-size: clamp(7rem, 26vw, 22rem);
 }
 
 .text-base {
@@ -1900,17 +1929,8 @@ html {
   text-transform: uppercase;
 }
 
-.tabular-nums {
-  --tw-numeric-spacing: tabular-nums;
-  font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
-}
-
 .leading-7 {
   line-height: 1.75rem;
-}
-
-.leading-\[0\.8\] {
-  line-height: .8;
 }
 
 .leading-\[0\.9\] {
@@ -1927,6 +1947,10 @@ html {
 
 .leading-\[1\.4\] {
   line-height: 1.4;
+}
+
+.leading-\[1em\] {
+  line-height: 1em;
 }
 
 .leading-\[25\.2px\] {
@@ -1959,6 +1983,10 @@ html {
 
 .tracking-\[-0\.702px\] {
   letter-spacing: -.702px;
+}
+
+.tracking-\[0\.16em\] {
+  letter-spacing: .16em;
 }
 
 .tracking-\[0\.35em\] {
@@ -1995,6 +2023,10 @@ html {
 .text-\[\#f8f7f4\] {
   --tw-text-opacity: 1;
   color: rgb(248 247 244 / var(--tw-text-opacity, 1));
+}
+
+.text-\[rgba\(244\,243\,240\,0\.6\)\] {
+  color: #f4f3f099;
 }
 
 .text-black {
@@ -2072,10 +2104,6 @@ html {
 
 .opacity-50 {
   opacity: .5;
-}
-
-.opacity-60 {
-  opacity: .6;
 }
 
 .shadow-2xl {
@@ -2479,6 +2507,12 @@ html.lenis, html.lenis body {
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce\:hidden {
+    display: none;
+  }
+}
+
 @media (min-width: 640px) {
   .sm\:-bottom-6 {
     bottom: -1.5rem;
@@ -2720,10 +2754,6 @@ html.lenis, html.lenis body {
 
   .md\:p-10 {
     padding: 2.5rem;
-  }
-
-  .md\:p-12 {
-    padding: 3rem;
   }
 
   .md\:p-8 {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getIntroReady } from "@/lib/intro";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
@@ -16,6 +17,26 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [introFinished, setIntroFinished] = useState(
+    () => getIntroReady()
+  );
+
+  useEffect(() => {
+    if (getIntroReady()) {
+      setIntroFinished(true);
+      return;
+    }
+
+    const handleIntroComplete = () => {
+      setIntroFinished(true);
+    };
+
+    window.addEventListener("intro:complete", handleIntroComplete);
+
+    return () => {
+      window.removeEventListener("intro:complete", handleIntroComplete);
+    };
+  }, []);
 
   const handleLinkClick = (href: string) => {
     setIsOpen(false);
@@ -27,11 +48,16 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-7 left-0 right-0 z-[99999] flex justify-center px-4 pointer-events-none">
+
       <motion.nav
-        initial={{ y: -15, opacity: 0 }}
+        initial={
+          introFinished
+            ? false
+            : { y: -15, opacity: 0 }
+        }
         animate={{
-          y: 0,
-          opacity: 1,
+          y: introFinished ? 0 : -15,
+          opacity: introFinished ? 1 : 0,
           height: isOpen ? "auto" : 58,
         }}
         transition={{
@@ -41,11 +67,15 @@ export default function Navbar() {
             damping: 25,
             mass: 0.8,
           },
-          duration: 0.4,
+          duration: 0.9,
           ease: [0.16, 1, 0.3, 1],
+        }}
+        style={{
+          pointerEvents: introFinished ? "auto" : "none",
         }}
         className="pointer-events-auto w-full max-w-[320px] overflow-hidden rounded-[20px] bg-[#111111] text-[#f8f7f4] shadow-2xl"
       >
+
         <div className="flex h-[58px] shrink-0 items-center justify-between px-4">
           <a
             href="#hero"

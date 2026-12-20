@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getIntroReady } from "@/lib/intro";
+import { useIntroReady } from "@/lib/intro";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
@@ -17,18 +17,13 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [introFinished, setIntroFinished] = useState(
-    () => getIntroReady()
-  );
+  const introReady = useIntroReady();
+  const [eventFinished, setEventFinished] = useState(false);
+  const introFinished = introReady || eventFinished;
 
   useEffect(() => {
-    if (getIntroReady()) {
-      setIntroFinished(true);
-      return;
-    }
-
     const handleIntroComplete = () => {
-      setIntroFinished(true);
+      setEventFinished(true);
     };
 
     window.addEventListener("intro:complete", handleIntroComplete);

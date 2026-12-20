@@ -18,6 +18,8 @@ export interface GitHubRepo {
   };
   topics: string[];
   updatedAt: string;
+  isFork?: boolean;
+  isPinned?: boolean;
 }
 
 export interface GitHubProfileData {
@@ -50,6 +52,8 @@ interface GraphQLRepoNode {
   homepageUrl: string | null;
   stargazerCount: number;
   forkCount: number;
+  isFork: boolean;
+  isPrivate: boolean;
   primaryLanguage: {
     name: string;
     color: string;
@@ -80,6 +84,23 @@ interface GraphQLUserResponse {
 }
 
 const GITHUB_GRAPHQL_API = "https://api.github.com/graphql";
+
+function mapGraphQLRepo(repo: GraphQLRepoNode, isPinned: boolean): GitHubRepo {
+  return {
+    id: repo.id,
+    name: repo.name,
+    description: repo.description || "No description provided.",
+    url: repo.url,
+    homepageUrl: repo.homepageUrl ?? undefined,
+    stargazerCount: repo.stargazerCount || 0,
+    forkCount: repo.forkCount || 0,
+    primaryLanguage: repo.primaryLanguage ?? undefined,
+    topics: repo.repositoryTopics?.nodes?.map((node) => node.topic.name) || [],
+    updatedAt: repo.updatedAt,
+    isFork: repo.isFork,
+    isPinned,
+  };
+}
 
 function getFallbackData(username: string): GitHubProfileData {
   const totalWeeks = 52;
@@ -133,7 +154,9 @@ function getFallbackData(username: string): GitHubProfileData {
       forkCount: 3,
       primaryLanguage: { name: "Dart", color: "#00B4AB" },
       topics: ["flutter", "firebase", "maps-api", "state-management"],
-      updatedAt: new Date().toISOString(),
+      updatedAt: "2026-06-01T00:00:00.000Z",
+      isFork: false,
+      isPinned: true,
     },
     {
       id: "repo-2",
@@ -144,19 +167,23 @@ function getFallbackData(username: string): GitHubProfileData {
       forkCount: 2,
       primaryLanguage: { name: "C++", color: "#f34b7d" },
       topics: ["esp32", "mqtt", "iot", "websockets"],
-      updatedAt: new Date().toISOString(),
+      updatedAt: "2026-05-15T00:00:00.000Z",
+      isFork: false,
+      isPinned: true,
     },
     {
       id: "repo-3",
       name: "my-portfolio",
-      description: "Motion-driven developer portfolio clone built with Next.js App Router, Tailwind CSS, Three.js, and Framer Motion.",
+      description: "Motion-driven developer portfolio built with Next.js App Router, Tailwind CSS, Three.js, and Framer Motion.",
       url: `https://github.com/${username}/my-portfolio`,
       homepageUrl: "https://majd-portfolio.framer.website",
       stargazerCount: 28,
       forkCount: 6,
       primaryLanguage: { name: "TypeScript", color: "#3178c6" },
       topics: ["nextjs", "threejs", "tailwind", "framer-motion"],
-      updatedAt: new Date().toISOString(),
+      updatedAt: "2026-05-01T00:00:00.000Z",
+      isFork: false,
+      isPinned: true,
     },
     {
       id: "repo-4",
@@ -167,7 +194,9 @@ function getFallbackData(username: string): GitHubProfileData {
       forkCount: 1,
       primaryLanguage: { name: "Dart", color: "#00B4AB" },
       topics: ["flutter", "bloc", "custom-painter", "mobile"],
-      updatedAt: new Date().toISOString(),
+      updatedAt: "2026-04-20T00:00:00.000Z",
+      isFork: false,
+      isPinned: false,
     },
     {
       id: "repo-5",
@@ -178,7 +207,9 @@ function getFallbackData(username: string): GitHubProfileData {
       forkCount: 0,
       primaryLanguage: { name: "Dart", color: "#00B4AB" },
       topics: ["flutter", "rest-api", "payment-sdk"],
-      updatedAt: new Date().toISOString(),
+      updatedAt: "2026-04-10T00:00:00.000Z",
+      isFork: false,
+      isPinned: false,
     },
     {
       id: "repo-6",
@@ -189,7 +220,9 @@ function getFallbackData(username: string): GitHubProfileData {
       forkCount: 4,
       primaryLanguage: { name: "Dart", color: "#00B4AB" },
       topics: ["flutter", "ui-kit", "design-system"],
-      updatedAt: new Date().toISOString(),
+      updatedAt: "2026-04-01T00:00:00.000Z",
+      isFork: false,
+      isPinned: false,
     },
   ];
 
@@ -232,6 +265,8 @@ export async function fetchGitHubData(username: string): Promise<GitHubProfileDa
               homepageUrl
               stargazerCount
               forkCount
+              isFork
+              isPrivate
               primaryLanguage {
                 name
                 color
@@ -247,7 +282,7 @@ export async function fetchGitHubData(username: string): Promise<GitHubProfileDa
             }
           }
         }
-        repositories(first: 6, orderBy: {field: PUSHED_AT, direction: DESC}, ownerAffiliations: OWNER, isFork: false) {
+        repositories(first: 10, orderBy: {field: UPDATED_AT, direction: DESC}, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
           nodes {
             id
             name
@@ -256,6 +291,8 @@ export async function fetchGitHubData(username: string): Promise<GitHubProfileDa
             homepageUrl
             stargazerCount
             forkCount
+            isFork
+            isPrivate
             primaryLanguage {
               name
               color
@@ -308,23 +345,27 @@ export async function fetchGitHubData(username: string): Promise<GitHubProfileDa
         }))
       ) || [];
 
-    const rawRepos =
-      user.pinnedItems?.nodes?.length
-        ? user.pinnedItems.nodes
-        : user.repositories?.nodes || [];
+    const pinnedNodes = (user.pinnedItems?.nodes || []).filter(
+      (repo) => repo && !repo.isPrivate
+    );
+    const recentNodes = (user.repositories?.nodes || []).filter(
+      (repo) => repo && !repo.isPrivate && !repo.isFork
+    );
 
-    const repos: GitHubRepo[] = rawRepos.map((repo) => ({
-      id: repo.id,
-      name: repo.name,
-      description: repo.description || "No description provided.",
-      url: repo.url,
-      homepageUrl: repo.homepageUrl ?? undefined,
-      stargazerCount: repo.stargazerCount || 0,
-      forkCount: repo.forkCount || 0,
-      primaryLanguage: repo.primaryLanguage ?? undefined,
-      topics: repo.repositoryTopics?.nodes?.map((node) => node.topic.name) || [],
-      updatedAt: repo.updatedAt,
-    }));
+    const seen = new Set<string>();
+    const repos: GitHubRepo[] = [];
+
+    for (const repo of pinnedNodes) {
+      if (seen.has(repo.id)) continue;
+      seen.add(repo.id);
+      repos.push(mapGraphQLRepo(repo, true));
+    }
+
+    for (const repo of recentNodes) {
+      if (seen.has(repo.id)) continue;
+      seen.add(repo.id);
+      repos.push(mapGraphQLRepo(repo, false));
+    }
 
     return {
       totalContributions: calendar?.totalContributions ?? 0,

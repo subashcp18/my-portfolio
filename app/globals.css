@@ -196,3 +196,276 @@ html.lenis body {
     animation: none;
   }
 }
+
+.folder {
+  display: block;
+  border-radius: 16px;
+}
+
+.folder:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.folder-box {
+  perspective: 900px;
+}
+
+.folder-tab::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  bottom: 1px;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 0, transparent 11.5px, #141414 12px);
+}
+
+.folder-sheet-back,
+.folder-sheet-front {
+  transform: translateY(0) rotate(0deg);
+  transition: transform 450ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.folder-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  height: 72%;
+  z-index: 20;
+  transform-origin: bottom center;
+  backface-visibility: hidden;
+  transform: translateY(0) rotateX(0deg);
+  background: rgba(24, 24, 24, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 450ms cubic-bezier(0.34, 1.3, 0.64, 1),
+    border-color 450ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.folder-badge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: scale(1);
+  transition:
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder-badge-icon {
+  transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder-footer-arrow {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .folder-flap {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.12) 0%,
+          rgba(255, 255, 255, 0.02) 45%,
+          rgba(255, 255, 255, 0) 100%
+        ),
+        rgba(24, 24, 24, 0.82);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
+    }
+
+    .folder-flap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 65%
+      );
+      background-size: 250% 100%;
+      background-position: 120% 0;
+      transition: background-position 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .folder:hover .folder-flap::after,
+    .folder:focus-visible .folder-flap::after {
+      background-position: 0% 0;
+    }
+  }
+
+  .folder:hover .folder-sheet-back {
+    transform: translateX(-10px) translateY(-34px) rotate(-5deg);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .folder:hover .folder-sheet-front {
+    transform: translateX(10px) translateY(-26px) rotate(4deg);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+  }
+
+  .folder:hover .folder-flap {
+    transform: translateY(6px) rotateX(12deg);
+    border-top-color: rgba(255, 255, 255, 0.22);
+    transition:
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .folder:hover .folder-badge {
+    background-color: #f4f3f0;
+    border-color: #f4f3f0;
+    transform: scale(1.08);
+  }
+
+  .folder:hover .folder-badge-icon {
+    color: #0f0f0f;
+  }
+
+  .folder:hover .folder-footer-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.folder:focus-visible .folder-sheet-back {
+  transform: translateX(-10px) translateY(-34px) rotate(-5deg);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder:focus-visible .folder-sheet-front {
+  transform: translateX(10px) translateY(-26px) rotate(4deg);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+.folder:focus-visible .folder-flap {
+  transform: translateY(6px) rotateX(12deg);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder:focus-visible .folder-badge {
+  background-color: #f4f3f0;
+  border-color: #f4f3f0;
+  transform: scale(1.08);
+}
+
+.folder:focus-visible .folder-badge-icon {
+  color: #0f0f0f;
+}
+
+.folder:focus-visible .folder-footer-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (hover: none) {
+  .folder .folder-sheet-back {
+    transform: translateY(-14px) rotate(-2deg);
+  }
+
+  .folder .folder-sheet-front {
+    transform: translateY(-10px) rotate(2deg);
+  }
+
+  .folder:active .folder-sheet-back {
+    transform: translateX(-10px) translateY(-34px) rotate(-5deg);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .folder:active .folder-sheet-front {
+    transform: translateX(10px) translateY(-26px) rotate(4deg);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+  }
+
+  .folder:active .folder-flap {
+    transform: translateY(6px) rotateX(12deg);
+    border-top-color: rgba(255, 255, 255, 0.22);
+    transition:
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .folder:active .folder-badge {
+    background-color: #f4f3f0;
+    border-color: #f4f3f0;
+    transform: scale(1.08);
+  }
+
+  .folder:active .folder-badge-icon {
+    color: #0f0f0f;
+  }
+
+  .folder:active .folder-footer-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-sheet-back,
+  .folder-sheet-front,
+  .folder-flap,
+  .folder-flap::after,
+  .folder-badge,
+  .folder-badge-icon,
+  .folder-footer-arrow,
+  .folder:hover .folder-sheet-back,
+  .folder:hover .folder-sheet-front,
+  .folder:hover .folder-flap,
+  .folder:hover .folder-flap::after,
+  .folder:focus-visible .folder-sheet-back,
+  .folder:focus-visible .folder-sheet-front,
+  .folder:focus-visible .folder-flap,
+  .folder:focus-visible .folder-flap::after,
+  .folder:active .folder-sheet-back,
+  .folder:active .folder-sheet-front,
+  .folder:active .folder-flap {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .heatmap-cell:hover {
+    outline: 1.5px solid #f4f3f0;
+    z-index: 1;
+  }
+}
+
+.heatmap-cell[data-active="true"] {
+  outline: 1.5px solid #f4f3f0;
+  z-index: 1;
+}
+
+.heatmap-tooltip {
+  transition: opacity 120ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heatmap-tooltip {
+    transition-duration: 0.01ms;
+  }
+}

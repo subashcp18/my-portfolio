@@ -4,6 +4,12 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { getIntroReady, subscribeIntro } from "@/lib/intro";
 
+let activeLenis: Lenis | null = null;
+
+export function getLenisInstance(): Lenis | null {
+  return activeLenis;
+}
+
 export default function SmoothScroll({
   children,
 }: {
@@ -27,6 +33,8 @@ export default function SmoothScroll({
       touchMultiplier: 1.5,
     });
 
+    activeLenis = lenis;
+
     const sync = () => (getIntroReady() ? lenis.start() : lenis.stop());
     sync();
     const unsubscribe = subscribeIntro(sync);
@@ -39,6 +47,9 @@ export default function SmoothScroll({
     return () => {
       unsubscribe();
       cancelAnimationFrame(frame);
+      if (activeLenis === lenis) {
+        activeLenis = null;
+      }
       lenis.destroy();
     };
   }, []);

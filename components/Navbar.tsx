@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useIntroReady } from "@/lib/intro";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { getLenisInstance } from "@/components/SmoothScroll";
 
 const NAV_LINKS = [
   { label: "Home", href: "#hero" },
@@ -36,7 +37,16 @@ export default function Navbar() {
   const handleLinkClick = (href: string) => {
     setIsOpen(false);
 
-    document.querySelector(href)?.scrollIntoView({
+    const target = document.querySelector<HTMLElement>(href);
+    if (!target) return;
+
+    const lenis = getLenisInstance();
+    if (lenis) {
+      lenis.scrollTo(target);
+      return;
+    }
+
+    target.scrollIntoView({
       behavior: "smooth",
     });
   };

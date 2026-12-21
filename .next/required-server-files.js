@@ -112,6 +112,9 @@ self.__SERVER_FILES_MANIFEST={
       }
     },
     "outputFileTracingRoot": "/Users/subashu/Documents/portfolio-next",
+    "allowedDevOrigins": [
+      "192.168.88.23"
+    ],
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {

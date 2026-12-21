@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: "About Me", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Works", href: "#activity" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "What I Do", href: "#capabilities" },
   { label: "Thoughts", href: "#thoughts" },
   { label: "Contact", href: "#contact" },
 ];

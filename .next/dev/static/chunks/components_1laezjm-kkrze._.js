@@ -1,5 +1,4 @@
-(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push([typeof document === "object" ? document.currentScript : undefined,
-"[project]/components/IdCardDesign.ts [app-client] (ecmascript)", ((__turbopack_context__) => {
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,"[project]/components/IdCardDesign.ts [app-client] (ecmascript)",((__turbopack_context__) => {
 "use strict";
 
 /**
@@ -212,8 +211,7 @@ const drawIdCardBack = (canvas, qrCode, settings)=>{
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
-}),
-"[project]/components/Lanyard.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+}),"[project]/components/Lanyard.tsx [app-client] (ecmascript)",((__turbopack_context__) => {
 "use strict";
 
 __turbopack_context__.s([
@@ -1694,11 +1692,9 @@ __turbopack_context__.k.register(_c, "Lanyard");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
-}),
-"[project]/components/Lanyard.tsx [app-client] (ecmascript, next/dynamic entry)", (function(__turbopack_context__){
+}),"[project]/components/Lanyard.tsx [app-client] (ecmascript, next/dynamic entry)",(function(__turbopack_context__){
 
 __turbopack_context__.n(__turbopack_context__.i("[project]/components/Lanyard.tsx [app-client] (ecmascript)"));
-}),
-]);
+})]);
 
 //# sourceMappingURL=components_1laezjm-kkrze._.js.map

@@ -1,232 +1,345 @@
-
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef } from "react";
+import {
+  useEffect,
+  useRef,
+  useSyncExternalStore,
+  type RefObject,
+} from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useInView,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import {
+  TECH_STACK_ROWS,
+  type TechStackItem,
+  type TechStackRow,
+} from "@/data/techStack";
 
-const technologies = [
-  // Frontend
-  [
-    { name: "HTML", logo: "/images/tech/html5.png" },
-    { name: "CSS", logo: "/images/tech/css.png" },
-    { name: "JavaScript", logo: "/images/tech/javascript.png" },
-    { name: "TypeScript", logo: "/images/tech/typescript.png" },
-    { name: "React", logo: "/images/tech/reactjs.png" },
-    { name: "Next.js", logo: "/images/tech/nextjs.png" },
-    { name: "Tailwind CSS", logo: "/images/tech/tailwindcss.png" },
-  ],
+const ITEM_CLASS =
+  "marquee-item flex shrink-0 items-center gap-4 pr-14 sm:pr-[72px] lg:pr-24";
 
-  // Backend & Databases
-  [
-    { name: "Node.js", logo: "/images/tech/nodejs.png" },
-    { name: "Express", logo: "/images/tech/expressjs.png" },
-    { name: "MongoDB", logo: "/images/tech/mongodb.png" },
-    { name: "PostgreSQL", logo: "/images/tech/postgresql.png" },
-    { name: "MySQL", logo: "/images/tech/mysql.png" },
-    { name: "Supabase", logo: "/images/tech/supabase.png" },
-    { name: "Firebase", logo: "/images/tech/firebasee.png" },
-    { name: "Redis", logo: "/images/tech/redis.png" },
-  ],
+function subscribeReducedMotion(callback: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
 
-  // Development & Design Tools
-  [
-    { name: "Git", logo: "/images/tech/git.png" },
-    { name: "GitHub", logo: "/images/tech/github.svg" },
-    { name: "Docker", logo: "/images/tech/docker.png" },
-    { name: "Kubernetes", logo: "/images/tech/kubernets.png" },
-    { name: "AWS", logo: "/images/tech/aws.png" },
-    { name: "Vercel", logo: "/images/tech/vercel.png" },
-    { name: "Figma", logo: "/images/tech/figma.png" },
-    { name: "Postman", logo: "/images/tech/postman.png" },
-    { name: "Apidog", logo: "/images/tech/apidog.png" },
-  ],
+function getClientReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
-  // Programming & Mobile
-  [
-    { name: "Python", logo: "/images/tech/pythonn.png" },
-    { name: "Java", logo: "/images/tech/java.png" },
-    { name: "Dart", logo: "/images/tech/dart.png" },
-    { name: "Flutter", logo: "/images/tech/flutter2.png" },
-    { name: "Kotlin", logo: "/images/tech/kotlin.png" },
-    { name: "Android Studio", logo: "/images/tech/android-studio.png" },
-    { name: "Xcode", logo: "/images/tech/Xcode.png" },
-  ],
-];
+function getServerReducedMotion(): boolean {
+  return false;
+}
 
-const speeds = [32, 36, 30, 34];
+function wrapPercentage(value: number): number {
+  const mod = ((value % 50) + 50) % 50;
+  return mod - 50;
+}
 
-export default function TechMarquee() {
-  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const directionRef = useRef(1);
+function TechItemContent({ item }: { item: TechStackItem }) {
+  return (
+    <>
+      {item.iconPath && (
+        <svg
+          viewBox="0 0 24 24"
+          width={32}
+          height={32}
+          fill="currentColor"
+          aria-hidden="true"
+          focusable="false"
+          className="h-[26px] w-[26px] shrink-0 text-[#f4f3f0] sm:h-8 sm:w-8"
+        >
+          <path d={item.iconPath} />
+        </svg>
+      )}
+      <span className="whitespace-nowrap font-sans text-[clamp(1.125rem,1.7vw,1.5rem)] font-medium leading-none tracking-[-0.01em] text-[#f4f3f0]">
+        {item.name}
+      </span>
+    </>
+  );
+}
+
+function SectionHeader({ animate }: { animate: boolean }) {
+  const content = (
+    <div className="flex flex-col items-start gap-5 md:flex-row md:items-start md:justify-between">
+      <h2 className="font-sans text-[clamp(1.75rem,4.1vw,4.5rem)] font-normal uppercase leading-[1.05] tracking-[-0.01em] text-[#f4f3f0]">
+        TECHNOLOGIES I WORK WITH
+      </h2>
+      <p className="max-w-[280px] shrink-0 font-sans text-[12px] font-normal uppercase leading-[1.3] tracking-[0.04em] text-[rgba(244,243,240,0.75)] md:text-right">
+        TOOLS AND STACK BEHIND
+        <br />
+        MOBILE, WEB, MOTION AND
+        <br />
+        PRODUCTION SYSTEMS.
+      </p>
+    </div>
+  );
+
+  if (!animate) {
+    return (
+      <div className="mx-auto w-full px-6 md:px-[5vw]">
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto w-full px-6 md:px-[5vw]">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {content}
+      </motion.div>
+    </div>
+  );
+}
+
+function RowSets({
+  row,
+  setRef,
+}: {
+  row: TechStackRow;
+  setRef?: RefObject<HTMLDivElement | null>;
+}) {
+  const repeatCount = Math.max(1, Math.ceil(20 / row.items.length));
+  const duplicateItems = Array.from(
+    { length: repeatCount },
+    () => row.items
+  ).flat();
+
+  return (
+    <>
+      <div ref={setRef} className="marquee-set flex shrink-0 items-center">
+        <ul className="marquee-primary-list flex shrink-0 list-none items-center">
+          {row.items.map((item) => (
+            <li key={item.name} className={ITEM_CLASS}>
+              <TechItemContent item={item} />
+            </li>
+          ))}
+        </ul>
+
+        {Array.from({ length: repeatCount - 1 }).map((_, copyIndex) => (
+          <div
+            key={copyIndex}
+            aria-hidden="true"
+            className="marquee-copy flex shrink-0 items-center"
+          >
+            {row.items.map((item) => (
+              <div key={item.name} className={ITEM_CLASS}>
+                <TechItemContent item={item} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="marquee-set marquee-duplicate-set flex shrink-0 items-center"
+      >
+        {duplicateItems.map((item, itemIndex) => (
+          <div key={`${item.name}-${itemIndex}`} className={ITEM_CLASS}>
+            <TechItemContent item={item} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function AnimatedMarqueeRow({
+  row,
+  isInView,
+  smoothDirection,
+}: {
+  row: TechStackRow;
+  isInView: boolean;
+  smoothDirection: MotionValue<number>;
+}) {
+  const setRef = useRef<HTMLDivElement>(null);
+  const setWidthRef = useRef(2800);
+  const isMobileRef = useRef(false);
+  const baseX = useMotionValue(0);
+  const hoverTarget = useMotionValue(1);
+  const hoverScale = useSpring(hoverTarget, { stiffness: 260, damping: 28 });
 
   useEffect(() => {
-    const rows = rowRefs.current.filter(
-      (row): row is HTMLDivElement => row !== null
-    );
-
-    const widths: number[] = [];
-
-    const measure = () => {
-      rows.forEach((row, index) => {
-        const sequence = row.children[0] as HTMLElement;
-
-        if (sequence) {
-          widths[index] = sequence.getBoundingClientRect().width;
+    const updateMetrics = () => {
+      if (setRef.current) {
+        const measured = setRef.current.getBoundingClientRect().width;
+        if (measured > 0) {
+          setWidthRef.current = measured;
         }
-      });
-    };
-
-    measure();
-
-    const observer = new ResizeObserver(measure);
-
-    rows.forEach((row) => {
-      observer.observe(row);
-
-      if (row.firstElementChild) {
-        observer.observe(row.firstElementChild);
       }
-    });
-
-    let previousTime = 0;
-    let previousScrollY = window.scrollY;
-    let frame = 0;
-
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-
-      if (currentY > previousScrollY) {
-        directionRef.current = 1;
-      } else if (currentY < previousScrollY) {
-        directionRef.current = -1;
-      }
-
-      previousScrollY = currentY;
+      isMobileRef.current = window.innerWidth < 768;
     };
 
-    const animate = (time: number) => {
-      if (!previousTime) previousTime = time;
-
-      const delta = Math.min((time - previousTime) / 1000, 0.05);
-      previousTime = time;
-
-      rows.forEach((row, index) => {
-        const width = widths[index];
-
-        if (!width) return;
-
-        const current = Number(row.dataset.offset || 0);
-
-        const rowDirection = index % 2 === 0 ? 1 : -1;
-        const direction = rowDirection * directionRef.current;
-
-        const next =
-          ((current + speeds[index] * delta * direction) % width +
-            width) %
-          width;
-
-        row.dataset.offset = String(next);
-
-        row.style.transform = `translate3d(${-next}px, 0, 0)`;
-      });
-
-      frame = requestAnimationFrame(animate);
-    };
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
-    frame = requestAnimationFrame(animate);
+    updateMetrics();
+    const observer = new ResizeObserver(updateMetrics);
+    if (setRef.current) {
+      observer.observe(setRef.current);
+    }
+    window.addEventListener("resize", updateMetrics);
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", updateMetrics);
     };
   }, []);
 
+  useAnimationFrame((_, rawDelta) => {
+    if (!isInView) return;
+    const delta = Math.min(rawDelta, 64);
+    const pxPerSecond = row.speed * (isMobileRef.current ? 0.8 : 1);
+    const percentPerSecond = (50 * pxPerSecond) / setWidthRef.current;
+    const step =
+      row.direction *
+      smoothDirection.get() *
+      percentPerSecond *
+      hoverScale.get() *
+      (delta / 1000);
+    baseX.set(baseX.get() + step);
+  });
+
+  const transform = useTransform(
+    baseX,
+    (value) => `translate3d(${wrapPercentage(value)}%, 0, 0)`
+  );
+
   return (
-    <section className="w-full bg-transparent py-20 md:py-28">
-      {/* 12-column page grid */}
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-12 px-3 md:px-5 lg:px-6">
-        {/* One single rounded black container */}
-        <div className="col-span-12 overflow-hidden rounded-3xl border border-white/10 bg-black">
+    <div
+      className="flex h-12 items-center overflow-hidden sm:h-14"
+      onPointerEnter={(event) => {
+        if (
+          event.pointerType === "mouse" &&
+          window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        ) {
+          hoverTarget.set(0);
+        }
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") {
+          hoverTarget.set(1);
+        }
+      }}
+    >
+      <motion.div
+        style={{ transform }}
+        className="marquee-track flex w-max items-center"
+      >
+        <RowSets row={row} setRef={setRef} />
+      </motion.div>
+    </div>
+  );
+}
 
-          {/* Header inside black container */}
-          <div className="px-5 pb-10 pt-12 text-center md:px-10 md:pb-12 md:pt-16">
+function AnimatedTechMarquee() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0 });
+  const { scrollY } = useScroll();
+  const lastScrollYRef = useRef<number | null>(null);
+  const accumulatedScrollRef = useRef(0);
+  const pendingSignRef = useRef<1 | -1>(1);
+  const activeDirectionRef = useRef<1 | -1>(1);
 
-            <span className="text-xs font-medium tracking-[0.35em] text-neutral-500">
-              MY TOOLKIT
-            </span>
+  const targetDirection = useMotionValue(1);
+  const smoothDirection = useSpring(targetDirection, {
+    stiffness: 30,
+    damping: 16,
+    mass: 1,
+  });
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white md:text-5xl">
-              Technologies I work with.
-            </h2>
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    if (lastScrollYRef.current === null) {
+      lastScrollYRef.current = latest;
+      return;
+    }
 
-            <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-neutral-500">
-              Tools and technologies I use to bring ideas to life.
-            </p>
+    const diff = latest - lastScrollYRef.current;
+    lastScrollYRef.current = latest;
+    if (diff === 0) return;
 
-          </div>
+    const stepSign: 1 | -1 = diff > 0 ? 1 : -1;
+    if (stepSign === activeDirectionRef.current) {
+      accumulatedScrollRef.current = 0;
+      pendingSignRef.current = stepSign;
+      return;
+    }
 
-          {/* Animated logo rows */}
-          <div className="space-y-8 pb-12 md:space-y-10 md:pb-16">
+    if (pendingSignRef.current !== stepSign) {
+      pendingSignRef.current = stepSign;
+      accumulatedScrollRef.current = 0;
+    }
 
-            {technologies.map((row, index) => (
-              <div
-                key={index}
-                className="relative w-full overflow-hidden"
-              >
-                {/* Edge fades */}
-                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-black to-transparent md:w-16" />
+    accumulatedScrollRef.current += Math.abs(diff);
+    if (accumulatedScrollRef.current >= 80) {
+      activeDirectionRef.current = stepSign;
+      targetDirection.set(stepSign);
+      accumulatedScrollRef.current = 0;
+    }
+  });
 
-                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-black to-transparent md:w-16" />
+  return (
+    <section
+      ref={sectionRef}
+      className="tech-section relative flex w-full flex-col overflow-x-clip bg-[#0f0f0f] pt-24 text-[#f4f3f0]"
+    >
+      <SectionHeader animate={true} />
 
-                {/* Infinite track */}
-                <div
-                  ref={(el) => {
-                    rowRefs.current[index] = el;
-                  }}
-                  data-offset="0"
-                  className="flex w-max will-change-transform"
-                >
-                  {[0, 1].map((copy) => (
-                    <div
-                      key={copy}
-                      aria-hidden={copy === 1}
-                      className="flex w-max shrink-0 items-center gap-5 px-3 sm:gap-7 sm:px-4 md:gap-9 md:px-5"
-                    >
-                      {row.map((tech) => (
-                        <div
-                          key={tech.name}
-                          className="group/item flex w-[76px] shrink-0 flex-col items-center gap-3 opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:w-20 md:w-24"
-                        >
-                          <div className="flex h-12 w-12 items-center justify-center md:h-14 md:w-14">
-                            <Image
-                              src={tech.logo}
-                              alt={copy === 0 ? tech.name : ""}
-                              width={64}
-                              height={64}
-                              draggable={false}
-                              className="h-full w-full select-none object-contain"
-                            />
-                          </div>
-
-                          <span className="whitespace-nowrap text-center text-[11px] font-medium text-neutral-400 transition-colors duration-300 group-hover/item:text-white md:text-xs">
-                            {tech.name}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-
-          </div>
-        </div>
+      <div className="tech-rows-wrapper flex w-full flex-1 flex-col justify-center">
+        {TECH_STACK_ROWS.map((row) => (
+          <AnimatedMarqueeRow
+            key={row.id}
+            row={row}
+            isInView={isInView}
+            smoothDirection={smoothDirection}
+          />
+        ))}
       </div>
     </section>
   );
+}
+
+function StaticReducedTechMarquee() {
+  return (
+    <section className="tech-section relative flex w-full flex-col overflow-x-clip bg-[#0f0f0f] pt-24 text-[#f4f3f0]">
+      <SectionHeader animate={false} />
+
+      <div className="tech-rows-wrapper flex w-full flex-1 flex-col justify-center">
+        {TECH_STACK_ROWS.map((row) => (
+          <div key={row.id} className="overflow-hidden">
+            <div className="marquee-track flex w-full">
+              <RowSets row={row} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function TechMarquee() {
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getClientReducedMotion,
+    getServerReducedMotion
+  );
+
+  if (prefersReducedMotion) {
+    return <StaticReducedTechMarquee />;
+  }
+
+  return <AnimatedTechMarquee />;
 }

@@ -21,6 +21,7 @@ self.__SERVER_FILES_MANIFEST={
       "js"
     ],
     "instrumentationClientInject": [],
+    "instrumentationInject": [],
     "poweredByHeader": true,
     "compress": true,
     "images": {
@@ -194,6 +195,9 @@ self.__SERVER_FILES_MANIFEST={
       "imgOptMaxInputPixels": 268402689,
       "imgOptSequentialRead": null,
       "imgOptMozjpeg": true,
+      "imgOptSafeMode": {
+        "nextImage": false
+      },
       "isrFlushToDisk": true,
       "workerThreads": false,
       "optimizeCss": false,
@@ -232,14 +236,16 @@ self.__SERVER_FILES_MANIFEST={
       "staticGenerationMinPagesPerWorker": 25,
       "transitionIndicator": false,
       "gestureTransition": false,
+      "hydrationChangeEvent": false,
+      "prepareNavigation": false,
       "inlineCss": false,
       "useCache": false,
+      "durableUseCacheEntries": true,
       "useCacheStaticRootParamTracking": false,
       "globalNotFound": false,
       "explicitParallelRouteChildren": true,
       "strictRouteMatching": true,
       "browserDebugInfoInTerminal": "warn",
-      "lockDistDir": true,
       "disableResumeDataCacheCompression": false,
       "proxyClientMaxBodySize": 10485760,
       "hideLogsAfterAbort": false,
@@ -252,6 +258,8 @@ self.__SERVER_FILES_MANIFEST={
       "turbopackPluginRuntimeStrategy": "childProcesses",
       "turbopackSharedRuntime": true,
       "turbopackMemoryEvictionMode": "auto",
+      "turbopackGcOptions": {},
+      "turbopackMinifyBeforeChunking": true,
       "optimizePackageImports": [
         "lucide-react",
         "date-fns",
@@ -336,7 +344,7 @@ self.__SERVER_FILES_MANIFEST={
       "trustHostHeader": false,
       "isExperimentalCompile": false
     },
-    "htmlLimitedBots": "[\\w-]+-Google|Google-[\\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight",
+    "htmlLimitedBots": "[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight",
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.mjs",
     "repoRoot": "/Users/subashu/Documents/portfolio-next",

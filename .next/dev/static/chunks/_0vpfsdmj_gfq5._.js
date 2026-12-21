@@ -140,8 +140,8 @@ const NAV_LINKS = [
         href: "#activity"
     },
     {
-        label: "Testimonials",
-        href: "#testimonials"
+        label: "What I Do",
+        href: "#capabilities"
     },
     {
         label: "Thoughts",

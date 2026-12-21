@@ -32,7 +32,7 @@ function CustomScrollbar() {
     ]);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
         "aria-hidden": "true",
-        className: "fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-50 pointer-events-none select-none",
+        className: "hidden md:block fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-50 pointer-events-none select-none",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "relative w-1.5 h-36 md:h-48 rounded-full bg-black/10 backdrop-blur-sm overflow-hidden flex flex-col justify-start shadow-[inset_0_0_2px_rgba(0,0,0,0.1)]",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -105,25 +105,22 @@ const NAV_LINKS = [
         href: "#hero"
     },
     {
-        label: "About Me",
+        label: "About",
         href: "#about"
     },
     {
-        label: "Services",
+        label: "Experience",
         href: "#services"
     },
     {
-        label: "Works",
+        label: "Projects",
         href: "#activity"
     },
     {
         label: "What I Do",
         href: "#capabilities"
     },
-    {
-        label: "Thoughts",
-        href: "#thoughts"
-    },
+    // { label: "Thoughts", href: "#thoughts" },
     {
         label: "Contact",
         href: "#contact"

@@ -17,8 +17,8 @@ const CONTACT_EMAIL = "subashtechmaverick@gmail.com";
 const NAVIGATE_LINKS = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#activity" },
+  { label: "Experience", href: "#services" },
+  { label: "Projects", href: "#activity" },
   { label: "What I do", href: "#capabilities" },
   { label: "Contact", href: "#contact" },
 ] as const;

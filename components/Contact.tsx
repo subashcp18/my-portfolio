@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Ballpit from "./Ballpit";
 import {
   motion,
   useInView,
@@ -73,7 +74,7 @@ export default function Contact({
 
         const chosenIndex =
           eligibleIndices[
-            Math.floor(Math.random() * eligibleIndices.length)
+          Math.floor(Math.random() * eligibleIndices.length)
           ];
 
         prevPicksRef.current[wordIndex] = chosenIndex;
@@ -153,6 +154,32 @@ export default function Contact({
         ref={stageRef}
         className="contact-stage z-0 overflow-hidden bg-[#0f0f0f]"
       >
+
+        {/* Ballpit background */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <Ballpit
+            count={1000}
+            colors={["#94a3b8"]}
+            material="satin"
+            gravity={0.42}
+            drift={0}
+            followCursor
+            grab
+            clickEffect="burst"
+            minSize={0.3}
+            maxSize={0.3}
+            friction={0.9975}
+            wallBounce={0.95}
+            bounce={0.85}
+            depth={0.5}
+            cursorSize={0.4}
+            lightColor="#ffffff"
+            lightIntensity={1}
+            exposure={1}
+            shadows={0.6}
+            intro dpr={undefined} style={undefined}          />
+        </div>
+
         <div className="pointer-events-none relative z-10 flex h-full w-full items-center justify-center px-6 pb-24 pt-16 sm:pb-28">
           <h2
             aria-label="Let's work together"

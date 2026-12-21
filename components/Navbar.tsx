@@ -8,11 +8,11 @@ import { getLenisInstance } from "@/components/SmoothScroll";
 
 const NAV_LINKS = [
   { label: "Home", href: "#hero" },
-  { label: "About Me", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Works", href: "#activity" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#services" },
+  { label: "Projects", href: "#activity" },
   { label: "What I Do", href: "#capabilities" },
-  { label: "Thoughts", href: "#thoughts" },
+  // { label: "Thoughts", href: "#thoughts" },
   { label: "Contact", href: "#contact" },
 ];
 

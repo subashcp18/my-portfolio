@@ -19,7 +19,7 @@ export default function CustomScrollbar() {
   return (
     <aside
       aria-hidden="true"
-      className="fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-50 pointer-events-none select-none"
+      className="hidden md:block fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-50 pointer-events-none select-none"
     >
       {/* Outer Slender Translucent Capsule Rail */}
       <div className="relative w-1.5 h-36 md:h-48 rounded-full bg-black/10 backdrop-blur-sm overflow-hidden flex flex-col justify-start shadow-[inset_0_0_2px_rgba(0,0,0,0.1)]">

@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 const nextConfig = {
   reactStrictMode: true,
+  allowedDevOrigins: ["192.168.88.23"],
   outputFileTracingRoot: dirname(fileURLToPath(import.meta.url)),
   images: {
     remotePatterns: [

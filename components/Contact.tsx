@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -55,7 +54,6 @@ export default function Contact({
     clamp: true,
   });
 
-  // Continuous vertical character counter animation
   useEffect(() => {
     if (prefersReduced || !isInView) return;
 
@@ -74,7 +72,7 @@ export default function Contact({
 
         const chosenIndex =
           eligibleIndices[
-          Math.floor(Math.random() * eligibleIndices.length)
+            Math.floor(Math.random() * eligibleIndices.length)
           ];
 
         prevPicksRef.current[wordIndex] = chosenIndex;
@@ -83,7 +81,6 @@ export default function Contact({
 
         if (!element) return;
 
-        // Cancel any previous animation on this character
         element.getAnimations().forEach((animation) => animation.cancel());
 
         element.animate(
@@ -104,7 +101,6 @@ export default function Contact({
           }
         );
 
-        // Animate a duplicate character entering from below
         const incoming = element.nextElementSibling as HTMLElement | null;
 
         if (incoming) {
@@ -143,7 +139,7 @@ export default function Contact({
   }, [isInView, prefersReduced]);
 
   return (
-    <div id="contact" className="contact-track relative w-full">
+    <div id="contact" className="contact-track relative w-full bg-[#0f0f0f]">
       <div
         ref={spacerRef}
         aria-hidden="true"
@@ -154,8 +150,6 @@ export default function Contact({
         ref={stageRef}
         className="contact-stage z-0 overflow-hidden bg-[#0f0f0f]"
       >
-
-        {/* Ballpit background */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <Ballpit
             count={1000}
@@ -177,12 +171,15 @@ export default function Contact({
             lightIntensity={1}
             exposure={1}
             shadows={0.6}
-            intro dpr={undefined} style={undefined}          />
+            intro
+            dpr={undefined}
+            style={undefined}
+          />
         </div>
 
-        <div className="pointer-events-none relative z-10 flex h-full w-full items-center justify-center px-6 pb-24 pt-16 sm:pb-28">
+        <div className="contact-stage-content pointer-events-none absolute inset-x-0 top-0 z-10 flex w-full items-center justify-center px-6 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] pt-16 sm:pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
           <h2
-            aria-label="Let's work together"
+            aria-label="Let's work together!"
             className="max-w-[14ch] text-center font-display text-[clamp(2.75rem,9vw,9rem)] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#f4f3f0] sm:max-w-[11ch]"
           >
             {WORDS.map((word, wordIndex) => (
@@ -247,17 +244,17 @@ export default function Contact({
               </span>
             ))}
           </h2>
-        </div>
 
-        <motion.div
-          aria-hidden="true"
-          style={{ opacity: hintOpacity }}
-          className="contact-hint pointer-events-none absolute left-1/2 z-10 flex h-[44px] -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f4f3f0] px-6 font-sans text-[12px] font-medium uppercase tracking-[0.16em] text-[#0f0f0f] sm:h-[52px] sm:text-[13px]"
-        >
-          <ArrowDown className="contact-hint-arrow h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          <span>Continue to scroll</span>
-          <ArrowDown className="contact-hint-arrow h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-        </motion.div>
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: hintOpacity }}
+            className="contact-hint pointer-events-none absolute left-1/2 z-10 flex h-[44px] -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f4f3f0] px-6 font-sans text-[12px] font-medium uppercase tracking-[0.16em] text-[#0f0f0f] sm:h-[52px] sm:text-[13px]"
+          >
+            <ArrowDown className="contact-hint-arrow h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+            <span>Continue to scroll</span>
+            <ArrowDown className="contact-hint-arrow h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+          </motion.div>
+        </div>
 
         <motion.div
           aria-hidden="true"

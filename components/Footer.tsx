@@ -124,7 +124,7 @@ export default function Footer({
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-12 px-6 pb-12 pt-28 md:px-12 lg:px-16 lg:pb-16 lg:pt-32">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="order-2 grid grid-cols-1 gap-10 sm:grid-cols-3 lg:order-1 lg:col-span-7 lg:gap-8">
+          <div className="order-2 flex flex-col gap-10 lg:order-1 lg:col-span-7 lg:grid lg:grid-cols-3 lg:gap-8">
             <div>
               <p className="font-sans text-[15px] font-medium text-[#0f0f0f]">
                 Subash
@@ -137,44 +137,46 @@ export default function Footer({
               </p>
             </div>
 
-            <nav aria-label="Navigate">
-              <p className="font-sans text-xs uppercase tracking-[0.16em] text-[rgba(15,15,15,0.6)]">
-                Navigate
-              </p>
-              <ul className="mt-4 flex flex-col gap-2.5">
-                {NAVIGATE_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onClick={(event) => handleAnchorClick(event, link.href)}
-                      className="inline-block font-sans text-[15px] text-[rgba(15,15,15,0.8)] transition-colors hover:text-[#0f0f0f] hover:underline"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div className="grid grid-cols-1 items-start gap-x-6 gap-y-10 min-[340px]:grid-cols-2 lg:col-span-2 lg:grid-cols-2 lg:gap-8">
+              <nav aria-label="Navigate" className="text-left">
+                <p className="font-sans text-xs uppercase leading-none tracking-[0.16em] text-[rgba(15,15,15,0.6)]">
+                  Navigate
+                </p>
+                <ul className="mt-4 flex flex-col gap-1 lg:gap-2.5">
+                  {NAVIGATE_LINKS.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        onClick={(event) => handleAnchorClick(event, link.href)}
+                        className="block py-[10px] font-sans text-[15px] leading-6 text-[rgba(15,15,15,0.8)] transition-colors hover:text-[#0f0f0f] hover:underline lg:inline-block lg:py-0"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
 
-            <nav aria-label="Elsewhere">
-              <p className="font-sans text-xs uppercase tracking-[0.16em] text-[rgba(15,15,15,0.6)]">
-                Elsewhere
-              </p>
-              <ul className="mt-4 flex flex-col gap-2.5">
-                {elsewhereLinks.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block font-sans text-[15px] text-[rgba(15,15,15,0.8)] transition-colors hover:text-[#0f0f0f] hover:underline"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+              <nav aria-label="Elsewhere" className="text-left">
+                <p className="font-sans text-xs uppercase leading-none tracking-[0.16em] text-[rgba(15,15,15,0.6)]">
+                  Elsewhere
+                </p>
+                <ul className="mt-4 flex flex-col gap-1 lg:gap-2.5">
+                  {elsewhereLinks.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block py-[10px] font-sans text-[15px] leading-6 text-[rgba(15,15,15,0.8)] transition-colors hover:text-[#0f0f0f] hover:underline lg:inline-block lg:py-0"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
           </div>
 
           <div className="contact-box order-1 rounded-[24px] border border-[rgba(255,255,255,0.10)] bg-[#141414] p-7 text-[#f4f3f0] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] md:p-9 lg:order-2 lg:col-span-5">
@@ -221,7 +223,7 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[rgba(15,15,15,0.10)] pt-8">
+        <div className="flex flex-col items-start gap-3 border-t border-[rgba(15,15,15,0.10)] pt-8 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-x-8 min-[480px]:gap-y-4">
           <p className="font-sans text-[14px] text-[rgba(15,15,15,0.7)]">
             ©2026 Subash
           </p>
@@ -237,7 +239,7 @@ export default function Footer({
           <button
             type="button"
             onClick={handleBackToTop}
-            className="group inline-flex items-center gap-3 font-sans text-[14px] font-medium text-[#0f0f0f]"
+            className="group inline-flex min-h-[44px] items-center gap-3 font-sans text-[14px] font-medium text-[#0f0f0f] lg:min-h-0"
           >
             <span className="group-hover:underline">Back to top</span>
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0f0f0f] text-[#ffffff] transition-transform duration-300 group-hover:-translate-y-0.5">

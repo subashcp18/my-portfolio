@@ -86,7 +86,7 @@ export default async function SelectedWorkSection() {
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 self-start text-[14px] font-medium text-[#0f0f0f] hover:underline md:self-end"
+            className="inline-flex min-h-[44px] shrink-0 items-center self-start text-[14px] font-medium text-[#0f0f0f] hover:underline md:self-end lg:min-h-0"
           >
             GitHub ↗
           </a>
@@ -97,7 +97,7 @@ export default async function SelectedWorkSection() {
         <div className="mt-6 flex justify-end">
           <Link
             href="/projects"
-            className="text-[14px] font-medium text-[#0f0f0f] hover:underline"
+            className="inline-flex min-h-[44px] items-center text-[14px] font-medium text-[#0f0f0f] hover:underline lg:min-h-0"
           >
             View all projects →
           </Link>

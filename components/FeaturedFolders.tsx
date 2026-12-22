@@ -110,7 +110,7 @@ function FolderCard({ project }: { project: FeaturedProject }) {
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <span className="min-w-0 truncate text-[13px] text-[#6b6a66]">
+        <span className="min-w-0 truncate text-[14px] text-[#6b6a66] lg:text-[13px]">
           {project.category}
         </span>
         <span className="inline-flex shrink-0 items-center gap-1 text-[13px] text-[#0f0f0f]">

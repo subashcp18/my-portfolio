@@ -1,19 +1,19 @@
 "use client";
 
-import { motion, MotionValue } from "framer-motion";
+import { motion, type MotionValue } from "framer-motion";
 import Image from "next/image";
 
 type Props = {
-  top: MotionValue<number>;
-  left: MotionValue<number>;
+  x: MotionValue<number>;
+  y: MotionValue<number>;
   width: MotionValue<number>;
   height: MotionValue<number>;
   rotateY: MotionValue<number>;
 };
 
 export default function ScrollFlipCard({
-  top,
-  left,
+  x,
+  y,
   width,
   height,
   rotateY,
@@ -22,13 +22,14 @@ export default function ScrollFlipCard({
     <motion.div
       style={{
         position: "fixed",
-        top,
-        left,
-        x: "-50%",
+        top: 0,
+        left: 0,
+        x,
+        y,
         width,
         height,
         zIndex: 50,
-        perspective: 1200,
+        perspective: 1000,
         pointerEvents: "none",
       }}
       className="will-change-transform"
@@ -39,11 +40,12 @@ export default function ScrollFlipCard({
           height: "100%",
           rotateY,
           transformStyle: "preserve-3d",
+          willChange: "transform",
         }}
-        className="relative"
+        className="relative will-change-transform"
       >
         <div
-          className="absolute inset-0 overflow-hidden rounded-xl shadow-2xl bg-[#161616]"
+          className="absolute inset-0 overflow-hidden rounded-xl bg-[#161616] shadow-2xl"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -60,7 +62,7 @@ export default function ScrollFlipCard({
         </div>
 
         <div
-          className="absolute inset-0 overflow-hidden rounded-xl shadow-2xl bg-[#161616]"
+          className="absolute inset-0 overflow-hidden rounded-xl bg-[#161616] shadow-2xl"
           style={{
             transform: "rotateY(180deg)",
             backfaceVisibility: "hidden",
@@ -75,7 +77,7 @@ export default function ScrollFlipCard({
             className="object-cover"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
         </div>
       </motion.div>
     </motion.div>

@@ -1,6 +1,11 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import {
   motion,
@@ -10,7 +15,6 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { RotateCw } from "lucide-react";
 import { CAPABILITIES, type Capability } from "@/data/capabilities";
 
 function subscribeDesktop(callback: () => void) {
@@ -98,11 +102,9 @@ function getSpreadMetrics(
 
 function CapabilityFrontFace({
   capability,
-  showFlipHint,
   className = "",
 }: {
   capability: Capability;
-  showFlipHint: boolean;
   className?: string;
 }) {
   return (
@@ -128,15 +130,6 @@ function CapabilityFrontFace({
             {capability.index}
           </span>
         </div>
-      )}
-
-      {showFlipHint && (
-        <span
-          aria-hidden="true"
-          className="absolute bottom-5 right-5 flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/50 text-[#f4f3f0]"
-        >
-          <RotateCw className="h-3.5 w-3.5" />
-        </span>
       )}
     </div>
   );
@@ -282,7 +275,6 @@ function PinnedCapabilityCard({
           >
             <CapabilityFrontFace
               capability={capability}
-              showFlipHint={false}
               className="absolute inset-0 shadow-2xl"
             />
             <CapabilityBackFace
@@ -367,25 +359,23 @@ function StackedCapabilityCard({
   capability,
   index,
   animateEntrance,
+  setCardRef,
 }: {
   capability: Capability;
   index: number;
   animateEntrance: boolean;
+  setCardRef: (el: HTMLDivElement | null) => void;
 }) {
-  const [flipped, setFlipped] = useState(false);
-
   const card = (
-    <button
-      type="button"
-      aria-pressed={flipped}
-      aria-label={`Flip card: ${capability.title}`}
-      onClick={() => setFlipped((prev) => !prev)}
-      className="capability-card-trigger block w-full text-left"
+    <div
+      ref={setCardRef}
+      data-flipped="false"
+      data-col={index % 2}
+      className="capability-stacked-card w-full"
     >
-      <div className="capability-card-inner grid aspect-[3/4] min-h-[420px] w-full">
+      <div className="capability-stacked-inner grid aspect-[3/4] min-h-[420px] w-full">
         <CapabilityFrontFace
           capability={capability}
-          showFlipHint={true}
           className="col-start-1 row-start-1 min-h-[420px] shadow-xl"
         />
         <CapabilityBackFace
@@ -394,7 +384,7 @@ function StackedCapabilityCard({
           className="col-start-1 row-start-1 min-h-[420px] shadow-xl"
         />
       </div>
-    </button>
+    </div>
   );
 
   if (!animateEntrance) {
@@ -422,6 +412,33 @@ function StackedCapabilitiesGrid({
 }: {
   animateEntrance: boolean;
 }) {
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const cards = cardRefs.current.filter(
+      (node): node is HTMLDivElement => node !== null
+    );
+    if (cards.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const card = entry.target as HTMLElement;
+          const flipped =
+            entry.isIntersecting || entry.boundingClientRect.top < 0;
+          card.dataset.flipped = flipped ? "true" : "false";
+        });
+      },
+      {
+        rootMargin: "0px 0px -35% 0px",
+        threshold: 0.5,
+      }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="mx-auto mt-12 grid w-full max-w-[1400px] grid-cols-1 gap-5 px-5 md:mt-16 md:grid-cols-2 md:gap-6 md:px-10">
       {CAPABILITIES.map((capability, index) => (
@@ -430,6 +447,9 @@ function StackedCapabilitiesGrid({
           capability={capability}
           index={index}
           animateEntrance={animateEntrance}
+          setCardRef={(el) => {
+            cardRefs.current[index] = el;
+          }}
         />
       ))}
     </div>

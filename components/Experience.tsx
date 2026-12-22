@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import LanyardWrapper from "@/components/LanyardWrapper";
@@ -35,6 +36,23 @@ const EXPERIENCES: ExperienceItem[] = [
   },
 ];
 
+const DESKTOP_LANYARD_QUERY =
+  "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+function subscribeDesktopLanyard(callback: () => void) {
+  const mediaQuery = window.matchMedia(DESKTOP_LANYARD_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getClientDesktopLanyard(): boolean {
+  return window.matchMedia(DESKTOP_LANYARD_QUERY).matches;
+}
+
+function getServerDesktopLanyard(): boolean {
+  return false;
+}
+
 const smoothTransition = {
   duration: 0.8,
   ease: [0.22, 1, 0.36, 1] as const,
@@ -54,20 +72,28 @@ const textReveal = {
 };
 
 export default function Experience() {
+  const showLanyard = useSyncExternalStore(
+    subscribeDesktopLanyard,
+    getClientDesktopLanyard,
+    getServerDesktopLanyard
+  );
+
   return (
     <section
       id="services"
-      className="relative isolate min-h-screen w-full overflow-hidden border-t border-neutral-300/60 px-6 py-24 md:px-12 md:py-36 lg:px-16"
+      className="relative isolate w-full overflow-hidden border-t border-neutral-300/60 px-6 py-24 md:px-12 md:py-36 lg:min-h-[100svh] lg:px-16"
     >
-      <div className="pointer-events-none absolute inset-0 z-10">
-        <div className="pointer-events-auto absolute inset-0">
-          <LanyardWrapper />
+      {showLanyard && (
+        <div className="pointer-events-none absolute inset-0 z-10">
+          <div className="pointer-events-auto absolute inset-0">
+            <LanyardWrapper />
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="relative z-0 mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-8">
+          <div className={showLanyard ? "lg:col-span-8" : "lg:col-span-12"}>
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -173,7 +199,7 @@ export default function Experience() {
                       ...smoothTransition,
                       duration: 0.8,
                     }}
-                    className="mt-4 flex flex-wrap items-center gap-2 pl-8 text-xs font-medium text-neutral-500 md:pl-10 md:text-sm"
+                    className="mt-4 flex flex-wrap items-center gap-2 pl-8 text-sm font-medium text-neutral-500 md:pl-10"
                   >
                     {experience.tags.map((tag, i) => (
                       <span key={tag} className="inline-flex items-center">
@@ -202,7 +228,7 @@ export default function Experience() {
                       duration: 1,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="mt-3 max-w-xl pl-8 text-xs leading-relaxed text-neutral-600 md:pl-10 md:text-sm"
+                    className="mt-3 max-w-xl pl-8 text-sm leading-relaxed text-neutral-600 md:pl-10"
                   >
                     {experience.description}
                   </motion.p>
@@ -211,7 +237,7 @@ export default function Experience() {
             </div>
           </div>
 
-          <div className="hidden lg:col-span-4 lg:block" />
+          {showLanyard && <div className="hidden lg:col-span-4 lg:block" />}
         </div>
       </div>
     </section>

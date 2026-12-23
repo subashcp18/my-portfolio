@@ -42,9 +42,13 @@ function isEditableTarget(target: EventTarget | null): boolean {
 export default function NextPage({
   label,
   href,
+  kicker = "Next page",
+  autoAdvance = true,
 }: {
   label: string;
   href: string;
+  kicker?: string;
+  autoAdvance?: boolean;
 }) {
   const router = useRouter();
   const prefersReduced = useSyncExternalStore(
@@ -71,7 +75,7 @@ export default function NextPage({
   const touchLastYRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (prefersReduced || !href) return;
+    if (!autoAdvance || prefersReduced || !href) return;
 
     const stopDrainLoop = () => {
       if (rafIdRef.current !== null) {
@@ -197,7 +201,7 @@ export default function NextPage({
       window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [href, prefersReduced, progress, router]);
+  }, [autoAdvance, href, prefersReduced, progress, router]);
 
   if (!href) return null;
 
@@ -209,48 +213,57 @@ export default function NextPage({
       >
         <div>
           <p className="font-sans text-xs uppercase tracking-[0.16em] text-[rgba(244,243,240,0.6)]">
-            Next page
+            {kicker}
           </p>
           <p className="mt-3 font-display text-[clamp(2.5rem,8vw,8rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-[#f4f3f0]">
             {label}
           </p>
         </div>
 
-        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center sm:h-[72px] sm:w-[72px]">
-          <svg
-            viewBox="0 0 72 72"
-            aria-hidden="true"
-            className="h-full w-full -rotate-90"
-          >
-            <circle
-              cx="36"
-              cy="36"
-              r={RING_RADIUS}
-              fill="none"
-              stroke="rgba(255,255,255,0.18)"
-              strokeWidth={2}
-              vectorEffect="non-scaling-stroke"
-            />
-            {!prefersReduced && (
-              <motion.circle
+        {autoAdvance ? (
+          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center sm:h-[72px] sm:w-[72px]">
+            <svg
+              viewBox="0 0 72 72"
+              aria-hidden="true"
+              className="h-full w-full -rotate-90"
+            >
+              <circle
                 cx="36"
                 cy="36"
                 r={RING_RADIUS}
                 fill="none"
-                stroke="#f4f3f0"
+                stroke="rgba(255,255,255,0.18)"
                 strokeWidth={2}
-                strokeLinecap="round"
-                strokeDasharray={RING_CIRCUMFERENCE}
-                style={{ strokeDashoffset }}
                 vectorEffect="non-scaling-stroke"
               />
-            )}
-          </svg>
-          <ArrowRight
-            aria-hidden="true"
-            className="absolute h-[22px] w-[22px] text-[#f4f3f0] transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </div>
+              {!prefersReduced && (
+                <motion.circle
+                  cx="36"
+                  cy="36"
+                  r={RING_RADIUS}
+                  fill="none"
+                  stroke="#f4f3f0"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeDasharray={RING_CIRCUMFERENCE}
+                  style={{ strokeDashoffset }}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
+            </svg>
+            <ArrowRight
+              aria-hidden="true"
+              className="absolute h-[22px] w-[22px] text-[#f4f3f0] transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </div>
+        ) : (
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[rgba(255,255,255,0.2)] text-[#f4f3f0] transition-colors duration-300 group-hover:border-[#f4f3f0] group-hover:bg-[#f4f3f0] group-hover:text-[#0f0f0f] group-focus-visible:border-[#f4f3f0] group-focus-visible:bg-[#f4f3f0] group-focus-visible:text-[#0f0f0f] sm:h-[72px] sm:w-[72px]">
+            <ArrowRight
+              aria-hidden="true"
+              className="h-[22px] w-[22px] transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </div>
+        )}
       </Link>
     </div>
   );

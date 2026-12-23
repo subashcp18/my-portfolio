@@ -6,6 +6,7 @@
   },
   "segmentPaths": [
     "/_tree",
+    "/_full",
     "/projects/__PAGE__"
   ],
   "prefetchHints": {

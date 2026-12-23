@@ -47,9 +47,6 @@ if (typeof require !== 'undefined') {
  * nodejs build-base.ts). Browser production (build-base.ts) leaves it as `false` since it
  * uses plain Module objects.
  */ let createModuleWithDirectionFlag = false;
-/**
- * Maps module IDs to the factory functions that instantiate them.
- */ const moduleFactories = new Map();
 const REEXPORTED_OBJECTS = new WeakMap();
 /**
  * Constructs the `__turbopack_context__` object for a module.
@@ -65,21 +62,10 @@ const REEXPORTED_OBJECTS = new WeakMap();
     this.e = exports;
 }
 const contextPrototype = Context.prototype;
-contextPrototype.M = moduleFactories;
 const hasOwnProperty = Object.prototype.hasOwnProperty;
 const toStringTag = typeof Symbol !== 'undefined' && Symbol.toStringTag;
 function defineProp(obj, name, options) {
     if (!hasOwnProperty.call(obj, name)) Object.defineProperty(obj, name, options);
-}
-/**
- * Returns the cached module for `id`, or `undefined` if it has not been
- * instantiated yet. Rethrows the error if the module's factory threw.
- */ function getCachedModule(moduleCache, id) {
-    const module = moduleCache.get(id);
-    if (module?.error) {
-        throw module.error;
-    }
-    return module;
 }
 function getOverwrittenModule(moduleCache, id) {
     let module = moduleCache.get(id);
@@ -485,7 +471,7 @@ function esmImport(id) {
 }
 contextPrototype.i = esmImport;
 function asyncLoader(moduleId) {
-    const loader = getOrInstantiateModuleFromParent(moduleId, this.m).exports;
+    const loader = this.r(moduleId);
     return loader(esmImport.bind(this));
 }
 contextPrototype.A = asyncLoader;
@@ -521,39 +507,7 @@ contextPrototype.r = commonJsRequire;
 }
 /**
  * `require.context` and require/import expression runtime.
- */ function moduleContextFactory(ids, mode = 0) {
-    const context = this;
-    const parentModule = this.m;
-    const map = {};
-    for(let i = 0; i < ids.length; i += 2){
-        const entry = ids[i + 1];
-        let id;
-        let module;
-        if (typeof entry === 'function') {
-            // A function is given for a module without an id to load it by: mostly a
-            // request that throws an error (e.g. one that can't be resolved), and also an
-            // external. As there is no id, `resolve` calls the function too, so that it
-            // throws the same error.
-            id = module = entry;
-        } else {
-            id = ()=>entry;
-            if (mode === 0) {
-                // inlined require implementation, which gives an ignored module empty exports
-                module = ()=>entry === undefined ? {} : getOrInstantiateModuleFromParent(entry, parentModule).exports;
-            } else if (entry === undefined) {
-                module = ()=>Promise.resolve({});
-            } else if (mode === 1) {
-                // Like `import()`, the module is evaluated asynchronously.
-                module = ()=>Promise.resolve().then(()=>esmImport.call(context, entry));
-            } else {
-                module = ()=>asyncLoader.call(context, entry);
-            }
-        }
-        map[ids[i]] = {
-            id,
-            module
-        };
-    }
+ */ function moduleContext(map) {
     function moduleContext(id) {
         id = parseRequest(id);
         if (hasOwnProperty.call(map, id)) {
@@ -580,22 +534,20 @@ contextPrototype.r = commonJsRequire;
     };
     return moduleContext;
 }
-contextPrototype.f = moduleContextFactory;
+contextPrototype.f = moduleContext;
 /**
  * Returns the path of a chunk defined by its data.
  */ function getChunkPath(chunkData) {
     return typeof chunkData === 'string' ? chunkData : chunkData.path;
 }
-// Load the CompressedModuleFactories of a chunk into the `moduleFactories` Map.
-// The flat format alternates one or more module IDs with their factory function.
-// Strict factories can be prepended as a nested array.
-function installCompressedModuleFactories(chunkModules, offset, newModuleId) {
+// Load the CompressedmoduleFactories of a chunk into the `moduleFactories` Map.
+// The CompressedModuleFactories format is
+// - 1 or more module ids
+// - a module factory function
+// So walking this is a little complex but the flat structure is also fast to
+// traverse, we can use `typeof` operators to distinguish the two cases.
+function installCompressedModuleFactories(chunkModules, offset, moduleFactories, newModuleId) {
     let i = offset;
-    const strictFactories = chunkModules[i];
-    if (Array.isArray(strictFactories)) {
-        installCompressedModuleFactories(strictFactories, 0, newModuleId);
-        i++;
-    }
     while(i < chunkModules.length){
         let end = i + 1;
         // Find our factory function
@@ -634,7 +586,7 @@ function installCompressedModuleFactories(chunkModules, offset, newModuleId) {
                 newModuleId?.(id);
             }
         }
-        i = end + 1;
+        i = end + 1; // end is pointing at the last factory advance to the next id or the end of the array.
     }
 }
 /**
@@ -928,10 +880,12 @@ Context.prototype.F = resolveFileUrl;
  * Contains chunk loading, module caching, and other non-HMR functionality.
  */ process.env.TURBOPACK = '1';
 const url = require('url');
+const moduleFactories = new Map();
+const moduleCache = new Map();
 /**
  * Returns an absolute path to the given module's id.
  */ function resolvePathFromModule(moduleId) {
-    const exported = getOrInstantiateModuleFromParent(moduleId, this.m).exports;
+    const exported = this.r(moduleId);
     const exportedPath = exported?.default ?? exported;
     if (typeof exportedPath !== 'string') {
         return exported;
@@ -972,7 +926,7 @@ function loadRuntimeChunkPath(sourcePath, chunkPath) {
     try {
         const resolved = path.resolve(RUNTIME_ROOT, chunkPath);
         const chunkModules = require(resolved);
-        installCompressedModuleFactories(chunkModules, 0);
+        installCompressedModuleFactories(chunkModules, 0, moduleFactories);
         loadedChunks.add(chunkPath);
     } catch (cause) {
         let errorMessage = `Failed to load chunk ${chunkPath}`;
@@ -995,60 +949,27 @@ function loadChunkAsync(chunkData) {
     }
     let entry = chunkCache.get(chunkPath);
     if (entry === undefined) {
-        const sourceModuleId = this.m.id;
-        // `ensureChunk` is conditionally installed to support lazy dynamic imports during SSR
-        // It can be used to call back into turbopack to compile the chunk we are about to reference.
-        const ensureChunk = globalThis.__turbopack_ensure_chunk__;
-        let ensuring = undefined;
-        if (ensureChunk !== undefined) {
-            try {
-                // Returns `undefined` when the chunk can be required right away.
-                ensuring = ensureChunk(chunkPath);
-            } catch (error) {
-                // Don't cache a failure to compile the chunk, so that the next load
-                // retries it.
-                return Promise.reject(error);
-            }
-        }
-        if (ensuring === undefined) {
-            entry = requireChunk(chunkPath, sourceModuleId);
-        } else {
-            // The chunk is being compiled on demand before it can be required.
-            // Cache the combined promise right away so that every caller (including
-            // concurrent ones) gets the same promise for this chunk.
-            const ensured = Promise.resolve(ensuring).then(()=>requireChunk(chunkPath, sourceModuleId), (error)=>{
-                // Don't cache a failure to compile the chunk, so that the next load
-                // retries it.
-                if (chunkCache.get(chunkPath) === ensured) {
-                    chunkCache.delete(chunkPath);
-                }
-                throw error;
+        try {
+            // resolve to an absolute path to simplify `require` handling
+            const resolved = path.resolve(RUNTIME_ROOT, chunkPath);
+            // TODO: consider switching to `import()` to enable concurrent chunk loading and async file io
+            // However this is incompatible with hot reloading (since `import` doesn't use the require cache)
+            const chunkModules = require(resolved);
+            installCompressedModuleFactories(chunkModules, 0, moduleFactories);
+            entry = loadedChunk;
+        } catch (cause) {
+            const errorMessage = `Failed to load chunk ${chunkPath} from module ${this.m.id}`;
+            const error = new Error(errorMessage, {
+                cause
             });
-            entry = ensured;
+            error.name = 'ChunkLoadError';
+            // Cache the failure promise, future requests will also get this same rejection
+            entry = Promise.reject(error);
         }
         chunkCache.set(chunkPath, entry);
     }
     // TODO: Return an instrumented Promise that React can use instead of relying on referential equality.
     return entry;
-}
-function requireChunk(chunkPath, sourceModuleId) {
-    try {
-        // resolve to an absolute path to simplify `require` handling
-        const resolved = path.resolve(RUNTIME_ROOT, chunkPath);
-        // TODO: consider switching to `import()` to enable concurrent chunk loading and async file io
-        // However this is incompatible with hot reloading (since `import` doesn't use the require cache)
-        const chunkModules = require(resolved);
-        installCompressedModuleFactories(chunkModules, 0);
-        return loadedChunk;
-    } catch (cause) {
-        const errorMessage = `Failed to load chunk ${chunkPath} from module ${sourceModuleId}`;
-        const error = new Error(errorMessage, {
-            cause
-        });
-        error.name = 'ChunkLoadError';
-        // Cache the failure promise, future requests will also get this same rejection
-        return Promise.reject(error);
-    }
 }
 contextPrototype.l = loadChunkAsync;
 function loadChunkAsyncByUrl(chunkUrl) {
@@ -1069,7 +990,6 @@ const regexJsUrl = /\.js(?:\?[^#]*)?(?:#.*)?$/;
 /// <reference path="./runtime-types.d.ts" />
 /// <reference path="./dev-extensions.ts" />
 /// <reference path="./dev-protocol.d.ts" />
-/// <reference path="./dev-runtime-hooks.d.ts" />
 /**
  * Shared HMR (Hot Module Replacement) implementation.
  *
@@ -1078,14 +998,12 @@ const regexJsUrl = /\.js(?:\?[^#]*)?(?:#.*)?$/;
  * tracking, the module.hot API, and the full HMR update flow.
  */ /**
  * The development module cache shared across the runtime.
- */ const moduleCache = new Map();
+ * Browser runtime declares this directly.
+ * Node.js runtime assigns globalThis.__turbopack_module_cache__ to this.
+ */ let devModuleCache;
 /**
  * Module IDs that are instantiated as part of the runtime of a chunk.
  */ let runtimeModules;
-/**
- * Whether to set `module.loaded` once a module has evaluated, as Node.js does
- * for CommonJS modules. Set by the Node.js dev runtime.
- */ let markDevModulesLoaded = false;
 /**
  * Maps module IDs to persisted data between executions of their hot module
  * implementation (`hot.data`).
@@ -1166,7 +1084,7 @@ function formatDependencyChain(dependencyChain) {
                 dependencyChain
             };
         }
-        const module = moduleCache.get(moduleId);
+        const module = devModuleCache.get(moduleId);
         const hotState = moduleHotState.get(module);
         if (// The module is not in the cache. Since this is a "modified" update,
         // it means that the module was never instantiated before.
@@ -1194,7 +1112,7 @@ function formatDependencyChain(dependencyChain) {
             continue;
         }
         for (const parentId of module.parents){
-            const parent = moduleCache.get(parentId);
+            const parent = devModuleCache.get(parentId);
             if (!parent) {
                 continue;
             }
@@ -1393,7 +1311,7 @@ function formatDependencyChain(dependencyChain) {
  */ function computeOutdatedSelfAcceptedModules(outdatedModules) {
     const outdatedSelfAcceptedModules = [];
     for (const moduleId of outdatedModules){
-        const module = moduleCache.get(moduleId);
+        const module = devModuleCache.get(moduleId);
         const hotState = moduleHotState.get(module);
         if (module && hotState?.selfAccepted && !hotState.selfInvalidated) {
             outdatedSelfAcceptedModules.push({
@@ -1408,10 +1326,10 @@ function formatDependencyChain(dependencyChain) {
  * Disposes of an instance of a module.
  * Runs hot.dispose handlers and manages persistent hot data.
  *
- * NOTE: mode = "replace" will not remove modules from moduleCache.
+ * NOTE: mode = "replace" will not remove modules from devModuleCache.
  * This must be done in a separate step afterwards.
  */ function disposeModule(moduleId, mode) {
-    const module = moduleCache.get(moduleId);
+    const module = devModuleCache.get(moduleId);
     if (!module) {
         return;
     }
@@ -1435,7 +1353,7 @@ function formatDependencyChain(dependencyChain) {
     // It will be added back once the module re-instantiates and imports its
     // children again.
     for (const childId of module.children){
-        const child = moduleCache.get(childId);
+        const child = devModuleCache.get(childId);
         if (!child) {
             continue;
         }
@@ -1446,7 +1364,7 @@ function formatDependencyChain(dependencyChain) {
     }
     switch(mode){
         case 'clear':
-            moduleCache.delete(module.id);
+            devModuleCache.delete(module.id);
             moduleHotData.delete(module.id);
             break;
         case 'replace':
@@ -1470,18 +1388,16 @@ function formatDependencyChain(dependencyChain) {
     // We also want to keep track of previous parents of the outdated modules.
     const outdatedModuleParents = new Map();
     for (const moduleId of outdatedModules){
-        const oldModule = moduleCache.get(moduleId);
-        if (oldModule) {
-            outdatedModuleParents.set(moduleId, oldModule.parents);
-        }
-        moduleCache.delete(moduleId);
+        const oldModule = devModuleCache.get(moduleId);
+        outdatedModuleParents.set(moduleId, oldModule?.parents);
+        devModuleCache.delete(moduleId);
     }
     // Remove outdated dependencies from parent module's children list.
     // When a parent accepts a child's update, the child is re-instantiated
     // but the parent stays alive. We remove the old child reference so it
     // gets re-added when the child re-imports.
     for (const [parentId, deps] of outdatedDependencies){
-        const module = moduleCache.get(parentId);
+        const module = devModuleCache.get(parentId);
         if (module) {
             for (const dep of deps){
                 const idx = module.children.indexOf(dep);
@@ -1496,48 +1412,24 @@ function formatDependencyChain(dependencyChain) {
     };
 }
 /* eslint-disable @typescript-eslint/no-unused-vars */ /**
- * Instantiates a module in development mode.
- *
- * This calls the module factory directly, and allows different runtimes to supply hooks via
- * `interceptDevModuleExecution`/`createDevModuleContext` hooks.
- */ function instantiateModule(moduleId, sourceType, sourceData) {
-    const moduleFactory = moduleFactories.get(moduleId);
+ * Shared module instantiation logic.
+ * This handles the full module instantiation flow for both browser and Node.js.
+ * Only React Refresh hooks differ between platforms (passed as callback).
+ */ function instantiateModuleShared(moduleId, sourceType, sourceData, moduleFactories, devModuleCache, runtimeModules, createModuleObjectFn, createContextFn, runModuleExecutionHooksFn) {
+    // 1. Factory validation (same in both browser and Node.js)
+    const id = moduleId;
+    const moduleFactory = moduleFactories.get(id);
     if (typeof moduleFactory !== 'function') {
         throw new Error(factoryNotAvailableMessage(moduleId, sourceType, sourceData) + `\nThis is often caused by a stale browser cache, misconfigured Cache-Control headers, or a service worker serving outdated responses.` + `\nTo fix this, make sure your Cache-Control headers allow revalidation of chunks and review your service worker configuration. ` + `As an immediate workaround, try hard-reloading the page, clearing the browser cache, or unregistering any service workers.`);
     }
-    const module = createDevModule(moduleId, sourceType, sourceData);
-    const exports = module.exports;
-    const finishExecution = interceptDevModuleExecution(module);
-    try {
-        // Called like in the production runtimes, without a `this`, which keeps
-        // this frame smaller.
-        moduleFactory(createDevModuleContext(module, exports, finishExecution !== undefined), module, exports);
-    } catch (error) {
-        module.error = error;
-        throw error;
-    } finally{
-        finishExecution?.();
-    }
-    if (markDevModulesLoaded) {
-        ;
-        module.loaded = true;
-    }
-    if (module.namespaceObject && module.exports !== module.namespaceObject) {
-        // in case of a circular dependency: cjs1 -> esm2 -> cjs1
-        interopEsm(module.exports, module.namespaceObject);
-    }
-    return module;
-}
-/**
- * Creates a module object with its hot API and parents, and adds it to the
- * module cache.
- */ function createDevModule(moduleId, sourceType, sourceData) {
-    const hotData = moduleHotData.get(moduleId);
-    const { hot, hotState } = createModuleHot(moduleId, hotData);
+    // 2. Hot API setup (same in both - works for browser, included for Node.js)
+    const hotData = moduleHotData.get(id);
+    const { hot, hotState } = createModuleHot(id, hotData);
+    // 3. Parent assignment logic (same in both)
     let parents;
     switch(sourceType){
         case SourceType.Runtime:
-            runtimeModules.add(moduleId);
+            runtimeModules.add(id);
             parents = [];
             break;
         case SourceType.Parent:
@@ -1551,12 +1443,29 @@ function formatDependencyChain(dependencyChain) {
         default:
             throw new Error(`Unknown source type: ${sourceType}`);
     }
-    // The module object becomes a HotModule once `hot` is assigned.
-    const module = createModuleWithDirection(moduleId);
+    // 4. Module creation (platform creates base module object)
+    const module = createModuleObjectFn(id);
+    const exports = module.exports;
     module.parents = parents;
+    module.children = [];
     module.hot = hot;
-    moduleCache.set(moduleId, module);
+    devModuleCache.set(id, module);
     moduleHotState.set(module, hotState);
+    // 5. Module execution (React Refresh hooks are platform-specific)
+    try {
+        runModuleExecutionHooksFn(module, (refresh)=>{
+            const context = createContextFn(module, exports, refresh);
+            moduleFactory.call(exports, context, module, exports);
+        });
+    } catch (error) {
+        module.error = error;
+        throw error;
+    }
+    // 6. ESM interop (same in both)
+    if (module.namespaceObject && module.exports !== module.namespaceObject) {
+        // in case of a circular dependency: cjs1 -> esm2 -> cjs1
+        interopEsm(module.exports, module.namespaceObject);
+    }
     return module;
 }
 /**
@@ -1663,7 +1572,7 @@ function formatDependencyChain(dependencyChain) {
 /**
  * Updates module factories and re-instantiates self-accepted modules.
  * Uses the instantiateModule function (platform-specific via callback).
- */ function applyPhase(outdatedSelfAcceptedModules, newModuleFactories, outdatedModuleParents, outdatedDependencies, instantiateModuleFn, applyModuleFactoryNameFn, reportError) {
+ */ function applyPhase(outdatedSelfAcceptedModules, newModuleFactories, outdatedModuleParents, outdatedDependencies, moduleFactories, devModuleCache, instantiateModuleFn, applyModuleFactoryNameFn, reportError) {
     // Update module factories
     for (const [moduleId, factory] of newModuleFactories.entries()){
         applyModuleFactoryNameFn(factory);
@@ -1674,7 +1583,7 @@ function formatDependencyChain(dependencyChain) {
     // This runs BEFORE re-instantiating self-accepted modules, matching
     // webpack's behavior.
     for (const [parentId, deps] of outdatedDependencies){
-        const module = moduleCache.get(parentId);
+        const module = devModuleCache.get(parentId);
         if (!module) continue;
         const hotState = moduleHotState.get(module);
         if (!hotState) continue;
@@ -1724,7 +1633,7 @@ function formatDependencyChain(dependencyChain) {
                 try {
                     errorHandler(err, {
                         moduleId,
-                        module: moduleCache.get(moduleId)
+                        module: devModuleCache.get(moduleId)
                     });
                 } catch (err2) {
                     reportError(err2);
@@ -1741,7 +1650,7 @@ function formatDependencyChain(dependencyChain) {
  * invalidation, disposal, and application of new modules.
  *
  * @param autoAcceptRootModules - If true, root modules auto-accept updates without explicit module.hot.accept()
- */ function applyInternal(outdatedModules, outdatedDependencies, disposedModules, newModuleFactories, instantiateModuleFn, applyModuleFactoryNameFn, autoAcceptRootModules) {
+ */ function applyInternal(outdatedModules, outdatedDependencies, disposedModules, newModuleFactories, moduleFactories, devModuleCache, instantiateModuleFn, applyModuleFactoryNameFn, autoAcceptRootModules) {
     ;
     ({ outdatedModules, outdatedDependencies } = applyInvalidatedModules(outdatedModules, outdatedDependencies, autoAcceptRootModules));
     // Find self-accepted modules to re-instantiate
@@ -1752,13 +1661,13 @@ function formatDependencyChain(dependencyChain) {
     function reportError(err) {
         if (!error) error = err; // Keep first error
     }
-    applyPhase(outdatedSelfAcceptedModules, newModuleFactories, outdatedModuleParents, outdatedDependencies, instantiateModuleFn, applyModuleFactoryNameFn, reportError);
+    applyPhase(outdatedSelfAcceptedModules, newModuleFactories, outdatedModuleParents, outdatedDependencies, moduleFactories, devModuleCache, instantiateModuleFn, applyModuleFactoryNameFn, reportError);
     if (error) {
         throw error;
     }
     // Recursively apply any queued invalidations from new module execution
     if (queuedInvalidatedModules.size > 0) {
-        applyInternal(new Set(), new Map(), [], new Map(), instantiateModuleFn, applyModuleFactoryNameFn, autoAcceptRootModules);
+        applyInternal(new Set(), new Map(), [], new Map(), moduleFactories, devModuleCache, instantiateModuleFn, applyModuleFactoryNameFn, autoAcceptRootModules);
     }
 }
 /**
@@ -1769,9 +1678,9 @@ function formatDependencyChain(dependencyChain) {
  *                                   module.hot.accept(). Used for server-side HMR where pages
  *                                   auto-accept at the top level.
  */ function applyEcmascriptMergedUpdateShared(options) {
-    const { added, modified, disposedModules, evalModuleEntry, instantiateModule, applyModuleFactoryName, autoAcceptRootModules } = options;
+    const { added, modified, disposedModules, evalModuleEntry, instantiateModule, applyModuleFactoryName, moduleFactories, devModuleCache, autoAcceptRootModules } = options;
     const { outdatedModules, outdatedDependencies, newModuleFactories } = computeOutdatedModules(added, modified, evalModuleEntry, autoAcceptRootModules);
-    applyInternal(outdatedModules, outdatedDependencies, disposedModules, newModuleFactories, instantiateModule, applyModuleFactoryName, autoAcceptRootModules);
+    applyInternal(outdatedModules, outdatedDependencies, disposedModules, newModuleFactories, moduleFactories, devModuleCache, instantiateModule, applyModuleFactoryName, autoAcceptRootModules);
 }
 /* eslint-disable @typescript-eslint/no-unused-vars */ /// <reference path="./runtime-base.ts" />
 /// <reference path="../../shared/runtime/dev-extensions.ts" />
@@ -1779,7 +1688,11 @@ function formatDependencyChain(dependencyChain) {
 /**
  * Development Node.js runtime.
  * Uses HotModule and shared HMR logic for hot module replacement support.
- */ // this is read in runtime-utils.ts so it creates a module with direction for hmr
+ */ // Cast the module cache to HotModule for development mode
+// (hmr-runtime.ts declares devModuleCache as `let` variable expecting assignment)
+// This is safe because HotModule extends Module
+devModuleCache = moduleCache;
+// this is read in runtime-utils.ts so it creates a module with direction for hmr
 createModuleWithDirectionFlag = true;
 if (!globalThis.__turbopack_runtime_modules__) {
     globalThis.__turbopack_runtime_modules__ = new Set();
@@ -1787,16 +1700,43 @@ if (!globalThis.__turbopack_runtime_modules__) {
 runtimeModules = globalThis.__turbopack_runtime_modules__;
 const nodeDevContextPrototype = Context.prototype;
 nodeDevContextPrototype.q = exportUrl;
-nodeDevContextPrototype.c = moduleCache;
+nodeDevContextPrototype.M = moduleFactories;
+nodeDevContextPrototype.c = devModuleCache;
 nodeDevContextPrototype.R = resolvePathFromModule;
 nodeDevContextPrototype.C = clearChunkCache;
-markDevModulesLoaded = true;
-function interceptDevModuleExecution(_module) {
-    // There are no react refresh hooks server side so this is a no-op
-    return undefined;
+if (globalThis.__turbopack_ensure_chunk__ !== undefined) {
+    const chunksBeingEnsured = new Map();
+    function loadChunkAsyncOnDemand(chunkData) {
+        const chunkPath = typeof chunkData === 'string' ? chunkData : chunkData.path;
+        const ensureChunk = globalThis.__turbopack_ensure_chunk__;
+        if (ensureChunk === undefined || chunkCache.has(chunkPath)) {
+            return loadChunkAsync.call(this, chunkData);
+        }
+        const ensured = chunksBeingEnsured.get(chunkPath) ?? Promise.resolve().then(()=>ensureChunk(chunkPath)).finally(()=>chunksBeingEnsured.delete(chunkPath));
+        chunksBeingEnsured.set(chunkPath, ensured);
+        return ensured.then(()=>loadChunkAsync.call(this, chunkData));
+    }
+    nodeDevContextPrototype.l = loadChunkAsyncOnDemand;
 }
-function createDevModuleContext(module1, exports, _intercepted) {
-    return new Context(module1, exports);
+/**
+ * Instantiates a module in development mode using shared HMR logic.
+ */ function instantiateModule(id, sourceType, sourceData) {
+    // Node.js: creates base module object (hot API added by shared code)
+    const createModuleObjectFn = (moduleId)=>{
+        return createModuleWithDirection(moduleId);
+    };
+    // Node.js: creates Context (no refresh parameter)
+    const createContext = (module1, exports, _refresh)=>{
+        return new Context(module1, exports);
+    };
+    // Node.js: no hooks wrapper, just execute directly
+    const runWithHooks = (_module, exec)=>{
+        exec(undefined); // no refresh context
+    };
+    // Use shared instantiation logic (includes hot API setup)
+    const newModule = instantiateModuleShared(id, sourceType, sourceData, moduleFactories, devModuleCache, runtimeModules, createModuleObjectFn, createContext, runWithHooks);
+    newModule.loaded = true;
+    return newModule;
 }
 /**
  * Instantiates a runtime module in development mode.
@@ -1807,17 +1747,27 @@ function createDevModuleContext(module1, exports, _intercepted) {
  * Retrieves a module from the cache, or instantiate it as a runtime module if it is not cached.
  */ // @ts-ignore TypeScript doesn't separate this module space from the browser runtime
 function getOrInstantiateRuntimeModule(chunkPath, moduleId) {
-    return getCachedModule(moduleCache, moduleId) ?? instantiateRuntimeModule(chunkPath, moduleId);
+    const module1 = devModuleCache.get(moduleId);
+    if (module1) {
+        if (module1.error) {
+            throw module1.error;
+        }
+        return module1;
+    }
+    return instantiateRuntimeModule(chunkPath, moduleId);
 }
 /**
  * Retrieves a module from the cache, or instantiate it if it is not cached.
  * Also tracks parent-child relationships for HMR dependency tracking.
  */ // @ts-ignore
 function getOrInstantiateModuleFromParent(id, sourceModule) {
-    // Track parent-child relationship, even when the cached module errored
-    trackModuleImport(sourceModule, id, moduleCache.get(id));
-    const module1 = getCachedModule(moduleCache, id);
+    // Track parent-child relationship
+    const module1 = devModuleCache.get(id);
+    trackModuleImport(sourceModule, id, module1);
     if (module1) {
+        if (module1.error) {
+            throw module1.error;
+        }
         return module1;
     }
     const newModule = instantiateModule(id, SourceType.Parent, sourceModule.id);
@@ -1847,13 +1797,13 @@ module.exports = (sourcePath)=>({
     return code;
 }
 let serverHmrUpdateHandler = null;
-function initializeServerHmr() {
+function initializeServerHmr(moduleFactories, devModuleCache) {
     if (serverHmrUpdateHandler != null) {
         throw new Error('[Server HMR] Server HMR client is already initialized');
     }
     // Register the update handler for the server runtime
     serverHmrUpdateHandler = (msg)=>{
-        handleNodejsUpdate(msg);
+        handleNodejsUpdate(msg, moduleFactories, devModuleCache);
     };
 }
 /**
@@ -1871,7 +1821,7 @@ function initializeServerHmr() {
 /**
  * Handles server message updates and applies them to the Node.js runtime.
  * Uses shared HMR update logic from hmr-runtime.ts.
- */ function handleNodejsUpdate(msg) {
+ */ function handleNodejsUpdate(msg, moduleFactories, devModuleCache) {
     if (msg.type !== 'partial') {
         return;
     }
@@ -1888,13 +1838,13 @@ function initializeServerHmr() {
             }
             if (instruction.merged) {
                 for (const merged of instruction.merged){
-                    applyEcmascriptMergedUpdate(merged);
+                    applyEcmascriptMergedUpdate(merged, moduleFactories, devModuleCache);
                 }
             }
             return;
         }
         if (instruction.type === 'EcmascriptMergedUpdate') {
-            applyEcmascriptMergedUpdate(instruction);
+            applyEcmascriptMergedUpdate(instruction, moduleFactories, devModuleCache);
             return;
         }
     } catch (e) {
@@ -1902,7 +1852,7 @@ function initializeServerHmr() {
         throw e;
     }
 }
-function applyEcmascriptMergedUpdate(instruction) {
+function applyEcmascriptMergedUpdate(instruction, moduleFactories, devModuleCache) {
     const { entries = {}, chunks = {} } = instruction;
     const evalModuleEntry = (entry)=>{
         const code = entry.map ? inlineSourcemaps(entry) : entry.code;
@@ -1915,7 +1865,7 @@ function applyEcmascriptMergedUpdate(instruction) {
     // were moved to a renamed chunk. Treat them as modified so the dependency
     // walk runs and they get re-instantiated with the new factory.
     for (const [moduleId, entry] of added){
-        if (entry != null && moduleCache.has(moduleId)) {
+        if (entry != null && devModuleCache.has(moduleId)) {
             added.delete(moduleId);
             modified.set(moduleId, entry);
         }
@@ -1928,6 +1878,8 @@ function applyEcmascriptMergedUpdate(instruction) {
         evalModuleEntry,
         instantiateModule,
         applyModuleFactoryName: ()=>{},
+        moduleFactories,
+        devModuleCache,
         autoAcceptRootModules: true
     });
 }
@@ -1942,7 +1894,9 @@ function ensureHmrClientInitialized() {
     if (hmrClientInitialized) return;
     hmrClientInitialized = true;
     // initializeServerHmr is from hmr-client.ts (embedded before this file)
-    initializeServerHmr();
+    // moduleFactories is from dev-runtime.ts
+    // devModuleCache is the HotModule-typed cache from dev-runtime.ts
+    initializeServerHmr(moduleFactories, devModuleCache);
 }
 function __turbopack_server_hmr_apply__(update) {
     ensureHmrClientInitialized();

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useIntroReady } from "@/lib/intro";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
@@ -23,6 +23,7 @@ export default function Navbar() {
   const introFinished = introReady || eventFinished;
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleIntroComplete = () => {
@@ -73,7 +74,10 @@ export default function Navbar() {
     setIsOpen(false);
 
     const target = document.querySelector<HTMLElement>(href);
-    if (!target) return;
+    if (!target) {
+      router.push(`/${href}`);
+      return;
+    }
 
     const lenis = getLenisInstance();
     if (lenis) {

@@ -7,6 +7,7 @@
   },
   "segmentPaths": [
     "/_tree",
+    "/_full",
     "/_global-error/__PAGE__"
   ],
   "prefetchHints": {

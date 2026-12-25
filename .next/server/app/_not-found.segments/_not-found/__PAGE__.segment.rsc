@@ -1,27 +1,27 @@
 1:"$Sreact.fragment"
-2:"static/chunks/609-6080478a1755edee.js"
-3:"static/chunks/324-de0beaf0bb0fdd4b.js"
-4:"static/chunks/760-f2cb64095a19e26b.js"
-5:"static/chunks/app/layout-0f65f8925a5228ba.js"
-6:I[2839,["609","$2","324","$3","760","$4","177","$5"],"default"]
-7:I[7228,["609","$2","324","$3","760","$4","177","$5"],"default"]
-8:I[8746,["609","$2","324","$3","760","$4","177","$5"],"default"]
-9:I[7669,["609","$2","324","$3","760","$4","177","$5"],"default"]
-a:I[7121,[],""]
-b:I[4581,[],""]
-12:I[484,[],"OutletBoundary"]
+2:"static/chunks/413-78e8e2c656d9f5e6.js"
+3:"static/chunks/324-dadf42a70a6c532b.js"
+4:"static/chunks/760-1fb0f2c7bfddc2c6.js"
+5:"static/chunks/app/layout-6bf3fd1d8f74bcea.js"
+6:I[62839,["413","$2","324","$3","760","$4","177","$5"],"default"]
+7:I[47228,["413","$2","324","$3","760","$4","177","$5"],"default"]
+8:I[28746,["413","$2","324","$3","760","$4","177","$5"],"default"]
+9:I[7669,["413","$2","324","$3","760","$4","177","$5"],"default"]
+a:I[57121,[],""]
+b:I[74581,[],""]
+12:I[90484,[],"OutletBoundary"]
 13:"$Sreact.suspense"
 16:"ViewportBoundary"
-17:I[484,[],"$16"]
+17:I[90484,[],"$16"]
 18:"MetadataBoundary"
-19:I[484,[],"$18"]
-:HL["/_next/static/css/e0bdfa475648c06c.css","style"]
+19:I[90484,[],"$18"]
+:HL["/_next/static/css/555f467c9647149c.css","style"]
 d:X
 10:X
 10:C
 11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$d"}}]]
 e:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/e0bdfa475648c06c.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"font-sans __variable_8eaea4 __variable_c07a5d","children":["$","body",null,{"suppressHydrationWarning":true,"className":"font-sans antialiased bg-[#f4f3f0] text-[#0f0f0f] selection:bg-[#0f0f0f] selection:text-[#f4f3f0]","children":["$","$L6",null,{"children":["$","$L7",null,{"children":[["$","$L8",null,{}],["$","$L9",null,{}],["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}]}]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Subash — Software Developer"}],["$","meta","1",{"name":"description","content":"Software Developer and IOT Developer based in Chennai, India. Building modern, scalable, and conversion-driven web experiences."}],["$","meta","2",{"name":"author","content":"Subash"}],["$","meta","3",{"name":"keywords","content":"Subash,Software Developer,Flutter Developer,IOT Developer,Portfolio"}],["$","meta","4",{"property":"og:title","content":"Subash — Software Developer"}],["$","meta","5",{"property":"og:description","content":"Software Developer and IOT Developer based in Chennai, India. Building modern, scalable, and conversion-driven web experiences."}],["$","meta","6",{"property":"og:locale","content":"en_IN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"Subash — Software Developer"}],["$","meta","10",{"name":"twitter:description","content":"Software Developer and IOT Developer based in Chennai, India. Building modern, scalable, and conversion-driven web experiences."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$d"}},"a":"$@1b","u":"$@1c","b":"vjDK0JG_2sSkR45WjxCj0"}
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/555f467c9647149c.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"font-sans __variable_8eaea4 __variable_c07a5d","children":["$","body",null,{"suppressHydrationWarning":true,"className":"font-sans antialiased bg-[#f4f3f0] text-[#0f0f0f] selection:bg-[#0f0f0f] selection:text-[#f4f3f0]","children":["$","$L6",null,{"children":["$","$L7",null,{"children":[["$","$L8",null,{}],["$","$L9",null,{}],["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}]}]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Subash — Software Developer"}],["$","meta","1",{"name":"description","content":"Software Developer and IOT Developer based in Chennai, India. Building modern, scalable, and conversion-driven web experiences."}],["$","meta","2",{"name":"author","content":"Subash"}],["$","meta","3",{"name":"keywords","content":"Subash,Software Developer,Flutter Developer,IOT Developer,Portfolio"}],["$","meta","4",{"property":"og:title","content":"Subash — Software Developer"}],["$","meta","5",{"property":"og:description","content":"Software Developer and IOT Developer based in Chennai, India. Building modern, scalable, and conversion-driven web experiences."}],["$","meta","6",{"property":"og:locale","content":"en_IN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"Subash — Software Developer"}],["$","meta","10",{"name":"twitter:description","content":"Software Developer and IOT Developer based in Chennai, India. Building modern, scalable, and conversion-driven web experiences."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$d"}},"a":"$@1b","u":"$@1c","b":"OBtAi4jWTAS3hyaZASqyW"}
 14:null
 d:300
 1c:true

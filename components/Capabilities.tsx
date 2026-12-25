@@ -4,6 +4,7 @@ import {
   useEffect,
   useRef,
   useSyncExternalStore,
+  type ComponentType,
   type CSSProperties,
 } from "react";
 import Image from "next/image";
@@ -15,7 +16,23 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { CAPABILITIES, type Capability } from "@/data/capabilities";
+import { Database, Globe, Smartphone, Sparkles } from "lucide-react";
+import {
+  CAPABILITIES,
+  type Capability,
+  type CapabilityIcon,
+} from "@/data/capabilities";
+import CardTilt from "@/components/CardTilt";
+
+const CAPABILITY_ICONS: Record<
+  CapabilityIcon,
+  ComponentType<{ className?: string; strokeWidth?: number }>
+> = {
+  smartphone: Smartphone,
+  globe: Globe,
+  sparkles: Sparkles,
+  database: Database,
+};
 
 function subscribeDesktop(callback: () => void) {
   const mediaQuery = window.matchMedia("(min-width: 1024px)");
@@ -113,7 +130,7 @@ function CapabilityFrontFace({
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
       }}
-      className={`relative h-full w-full overflow-hidden rounded-[16px] border border-[rgba(255,255,255,0.10)] bg-[#0a0a0a] ${className}`}
+      className={`h-full w-full overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.10)] bg-[#0a0a0a] ${className}`}
     >
       {capability.frontImage ? (
         <Image
@@ -131,28 +148,62 @@ function CapabilityFrontFace({
           </span>
         </div>
       )}
+
+      <div
+        aria-hidden="true"
+        className="capability-foil-silver pointer-events-none absolute inset-0 z-[2]"
+      />
+      {/* <div
+        aria-hidden="true"
+        className="capability-foil-iridescent pointer-events-none absolute inset-0 z-[3]"
+      /> */}
+      <div
+        aria-hidden="true"
+        className="capability-glare pointer-events-none absolute inset-0 z-[4]"
+      />
+    </div>
+  );
+}
+
+function CapabilityCornerRow({
+  capability,
+  mirrored = false,
+  className = "",
+}: {
+  capability: Capability;
+  mirrored?: boolean;
+  className?: string;
+}) {
+  const Icon = CAPABILITY_ICONS[capability.icon];
+
+  return (
+    <div
+      aria-hidden={mirrored || undefined}
+      style={mirrored ? { transform: "rotate(180deg)" } : undefined}
+      className={`flex items-start justify-between gap-3 ${className}`}
+    >
+      <div className="min-w-0">
+        <span className="block font-sans text-[12px] uppercase leading-none tracking-[0.16em] text-[#9a9993]">
+          {capability.index}
+        </span>
+        <span className="capability-back-title mt-2 block font-display font-extrabold leading-none text-[#f4f3f0]">
+          {capability.title}
+        </span>
+      </div>
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[rgba(255,255,255,0.2)] text-[#f4f3f0] sm:h-14 sm:w-14">
+        <Icon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
+      </div>
     </div>
   );
 }
 
 function CapabilityBackFace({
   capability,
-  isPinned,
   className = "",
 }: {
   capability: Capability;
-  isPinned: boolean;
   className?: string;
 }) {
-  const isDense = capability.items.length > 6;
-  const rowPaddingClass = isPinned
-    ? isDense
-      ? "py-2"
-      : "py-2 xl:py-[10px]"
-    : isDense
-      ? "py-2"
-      : "py-[10px]";
-
   return (
     <div
       style={{
@@ -160,27 +211,31 @@ function CapabilityBackFace({
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
       }}
-      className={`flex h-full w-full flex-col rounded-[24px] border border-[rgba(255,255,255,0.10)] bg-[#1b1b1b] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] md:p-8 ${className}`}
+      className={`capability-back h-full w-full ${className}`}
     >
-      <span className="font-sans text-[12px] uppercase tracking-[0.16em] text-[#9a9993]">
-        {capability.index}
-      </span>
+      <CapabilityCornerRow
+        capability={capability}
+        className="capability-back-top"
+      />
 
-      <span className="mt-3 font-display block text-[clamp(1.5rem,2.2vw,2.25rem)] font-extrabold leading-none text-[#f4f3f0]">
-        {capability.title}
-      </span>
-
-      <div role="list" className="mt-5 flex flex-1 flex-col justify-start">
+      <ul className="capability-back-list">
         {capability.items.map((item) => (
-          <div
-            key={item}
-            role="listitem"
-            className={`border-b border-[rgba(255,255,255,0.10)] font-sans text-[15px] leading-[1.35] text-[#f4f3f0] last:border-b-0 ${rowPaddingClass}`}
-          >
+          <li key={item} className="capability-back-item">
             {item}
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
+
+      {/* <CapabilityCornerRow
+        capability={capability}
+        mirrored={true}
+        className="capability-back-bottom"
+      /> */}
+
+      <div
+        aria-hidden="true"
+        className="capability-glare pointer-events-none absolute inset-0 z-[5] rounded-[24px]"
+      />
     </div>
   );
 }
@@ -257,7 +312,6 @@ function PinnedCapabilityCard({
         top: "50%",
         translateX: "-50%",
         translateY: "-50%",
-        perspective: 1400,
       }}
       className="will-change-transform"
     >
@@ -266,23 +320,24 @@ function PinnedCapabilityCard({
         style={{ width: cardWidth }}
       >
         <motion.div style={{ y: floatY }} className="relative h-full w-full">
-          <motion.div
-            style={{
-              rotateY,
-              transformStyle: "preserve-3d",
-            }}
-            className="relative h-full w-full"
-          >
-            <CapabilityFrontFace
-              capability={capability}
-              className="absolute inset-0 shadow-2xl"
-            />
-            <CapabilityBackFace
-              capability={capability}
-              isPinned={true}
-              className="absolute inset-0 shadow-2xl"
-            />
-          </motion.div>
+          <CardTilt>
+            <motion.div
+              style={{
+                rotateY,
+                transformStyle: "preserve-3d",
+              }}
+              className="relative h-full w-full"
+            >
+              <CapabilityFrontFace
+                capability={capability}
+                className="absolute inset-0"
+              />
+              <CapabilityBackFace
+                capability={capability}
+                className="absolute inset-0"
+              />
+            </motion.div>
+          </CardTilt>
         </motion.div>
       </div>
     </motion.div>
@@ -371,19 +426,20 @@ function StackedCapabilityCard({
       ref={setCardRef}
       data-flipped="false"
       data-col={index % 2}
-      className="capability-stacked-card w-full"
+      className="capability-stacked-card aspect-[3/4] min-h-[420px] w-full"
     >
-      <div className="capability-stacked-inner grid aspect-[3/4] min-h-[420px] w-full">
-        <CapabilityFrontFace
-          capability={capability}
-          className="col-start-1 row-start-1 min-h-[420px] shadow-xl"
-        />
-        <CapabilityBackFace
-          capability={capability}
-          isPinned={false}
-          className="col-start-1 row-start-1 min-h-[420px] shadow-xl"
-        />
-      </div>
+      <CardTilt>
+        <div className="capability-stacked-inner grid h-full min-h-[420px] w-full">
+          <CapabilityFrontFace
+            capability={capability}
+            className="relative col-start-1 row-start-1 min-h-[420px]"
+          />
+          <CapabilityBackFace
+            capability={capability}
+            className="relative col-start-1 row-start-1 min-h-[420px]"
+          />
+        </div>
+      </CardTilt>
     </div>
   );
 
@@ -517,7 +573,7 @@ function AnimatedCapabilities({ isDesktop }: { isDesktop: boolean }) {
     <section
       ref={sectionRef}
       id="capabilities"
-      className="relative w-full bg-[#f4f3f0] px-3 pt-20 pb-0 md:px-5 md:pt-28 md:pb-0 lg:px-6"
+      className="relative isolate w-full overflow-clip bg-[#f4f3f0] px-3 pt-20 pb-0 md:px-5 md:pt-28 md:pb-0 lg:px-6"
     >
       <motion.div
         aria-hidden="true"
@@ -551,7 +607,7 @@ function AnimatedCapabilities({ isDesktop }: { isDesktop: boolean }) {
             style={{ opacity: detailOpacity, y: detailY, color: paragraphColor }}
             className="mt-8 max-w-[460px] font-sans text-[17px] leading-relaxed"
           >
-            Four disciplines, one builder. Flip a card to see what is inside.
+            Four disciplines, one builder. Scroll to turn each card over.
           </motion.p>
         </div>
 
@@ -569,7 +625,7 @@ function StaticReducedCapabilities() {
   return (
     <section
       id="capabilities"
-      className="relative w-full bg-[#0f0f0f] px-3 pt-20 pb-0 text-[#f4f3f0] md:px-5 md:pt-28 md:pb-0 lg:px-6"
+      className="relative isolate w-full overflow-clip bg-[#0f0f0f] px-3 pt-20 pb-0 text-[#f4f3f0] md:px-5 md:pt-28 md:pb-0 lg:px-6"
     >
       <div className="relative z-10">
         <div className="mx-auto w-full max-w-[1400px] px-5 pb-4 md:px-10">
@@ -580,7 +636,7 @@ function StaticReducedCapabilities() {
             What I Do
           </h2>
           <p className="mt-8 max-w-[460px] font-sans text-[17px] leading-relaxed text-[rgba(244,243,240,0.7)]">
-            Four disciplines, one builder. Flip a card to see what is inside.
+            Four disciplines, one builder. Scroll to turn each card over.
           </p>
         </div>
 

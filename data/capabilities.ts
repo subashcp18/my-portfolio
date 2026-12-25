@@ -1,17 +1,20 @@
+export type CapabilityIcon = "smartphone" | "globe" | "sparkles" | "database";
+
 export interface Capability {
   readonly id: string;
   readonly index: string;
   readonly title: string;
+  readonly icon: CapabilityIcon;
   readonly frontImage?: string;
   readonly items: readonly string[];
 }
 
-
 export const CAPABILITIES: readonly Capability[] = [
   {
     id: "branding-marketing",
-    index: "01",
+    index: "04",
     title: "Branding & Marketing",
+    icon: "globe",
     frontImage: "/images/card_cover2.webp",
     items: [
       "Brand Identity & Logo Design",
@@ -23,8 +26,9 @@ export const CAPABILITIES: readonly Capability[] = [
   },
   {
     id: "iot-solutions",
-    index: "02",
+    index: "03",
     title: "IoT & Smart Solutions",
+    icon: "smartphone",
     frontImage: "/images/card_cover2.webp",
     items: [
       "Smart Home Automation",
@@ -36,8 +40,9 @@ export const CAPABILITIES: readonly Capability[] = [
   },
   {
     id: "web-development",
-    index: "03",
+    index: "02",
     title: "Websites & Web Apps",
+    icon: "globe",
     frontImage: "/images/card_cover2.webp",
     items: [
       "Corporate & Business Websites",
@@ -49,8 +54,9 @@ export const CAPABILITIES: readonly Capability[] = [
   },
   {
     id: "mobile-apps",
-    index: "04",
-    title: "Mobile Applications",
+    index: "01",
+    title: "Mobile Apps",
+    icon: "smartphone",
     frontImage: "/images/card_cover2.webp",
     items: [
       "E-commerce & Shopping Apps",
@@ -61,4 +67,3 @@ export const CAPABILITIES: readonly Capability[] = [
     ],
   },
 ];
-
